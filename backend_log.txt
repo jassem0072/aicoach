@@ -1,0 +1,83 @@
+
+> pitch-sense-api@1.0.0 start:dev
+> nest start --watch
+
+[2J[3J[H[[90m12:10:36[0m] Starting compilation in watch mode...
+
+[[90m12:10:38[0m] Found 0 errors. Watching for file changes.
+
+(node:13580) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+(node:12744) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+[32m[Nest] 12744  - [39m18/07/2026 12:10:40 [32m    LOG[39m [38;5;3m[NestFactory] [39m[32mStarting Nest application...[39m
+[32m[Nest] 12744  - [39m18/07/2026 12:10:40 [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mTypeOrmModule dependencies initialized[39m[38;5;3m +20ms[39m
+[32m[Nest] 12744  - [39m18/07/2026 12:10:40 [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mPassportModule dependencies initialized[39m[38;5;3m +0ms[39m
+[32m[Nest] 12744  - [39m18/07/2026 12:10:40 [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mMulterModule dependencies initialized[39m[38;5;3m +0ms[39m
+[32m[Nest] 12744  - [39m18/07/2026 12:10:40 [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mAppModule dependencies initialized[39m[38;5;3m +0ms[39m
+[32m[Nest] 12744  - [39m18/07/2026 12:10:40 [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mConfigHostModule dependencies initialized[39m[38;5;3m +0ms[39m
+[32m[Nest] 12744  - [39m18/07/2026 12:10:40 [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mMatchesModule dependencies initialized[39m[38;5;3m +0ms[39m
+[32m[Nest] 12744  - [39m18/07/2026 12:10:40 [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mNewsModule dependencies initialized[39m[38;5;3m +0ms[39m
+[32m[Nest] 12744  - [39m18/07/2026 12:10:40 [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mConfigModule dependencies initialized[39m[38;5;3m +0ms[39m
+[32m[Nest] 12744  - [39m18/07/2026 12:10:40 [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mConfigModule dependencies initialized[39m[38;5;3m +0ms[39m
+[32m[Nest] 12744  - [39m18/07/2026 12:10:40 [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mJwtModule dependencies initialized[39m[38;5;3m +1ms[39m
+[32m[Nest] 12744  - [39m18/07/2026 12:10:40 [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mTypeOrmCoreModule dependencies initialized[39m[38;5;3m +26ms[39m
+[32m[Nest] 12744  - [39m18/07/2026 12:10:40 [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mTypeOrmModule dependencies initialized[39m[38;5;3m +0ms[39m
+[32m[Nest] 12744  - [39m18/07/2026 12:10:40 [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mTypeOrmModule dependencies initialized[39m[38;5;3m +0ms[39m
+[32m[Nest] 12744  - [39m18/07/2026 12:10:40 [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mTypeOrmModule dependencies initialized[39m[38;5;3m +0ms[39m
+[32m[Nest] 12744  - [39m18/07/2026 12:10:40 [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mTypeOrmModule dependencies initialized[39m[38;5;3m +0ms[39m
+[32m[Nest] 12744  - [39m18/07/2026 12:10:40 [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mUsersModule dependencies initialized[39m[38;5;3m +2ms[39m
+[32m[Nest] 12744  - [39m18/07/2026 12:10:40 [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mStatsModule dependencies initialized[39m[38;5;3m +0ms[39m
+[32m[Nest] 12744  - [39m18/07/2026 12:10:40 [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mCoachModule dependencies initialized[39m[38;5;3m +0ms[39m
+[32m[Nest] 12744  - [39m18/07/2026 12:10:40 [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mVideosModule dependencies initialized[39m[38;5;3m +0ms[39m
+[32m[Nest] 12744  - [39m18/07/2026 12:10:40 [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mAuthModule dependencies initialized[39m[38;5;3m +0ms[39m
+[32m[Nest] 12744  - [39m18/07/2026 12:10:40 [32m    LOG[39m [38;5;3m[RoutesResolver] [39m[32mAppController {/}:[39m[38;5;3m +48ms[39m
+[32m[Nest] 12744  - [39m18/07/2026 12:10:40 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/health, GET} route[39m[38;5;3m +2ms[39m
+[32m[Nest] 12744  - [39m18/07/2026 12:10:40 [32m    LOG[39m [38;5;3m[RoutesResolver] [39m[32mAuthController {/auth}:[39m[38;5;3m +0ms[39m
+[32m[Nest] 12744  - [39m18/07/2026 12:10:40 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/auth/register, POST} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 12744  - [39m18/07/2026 12:10:40 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/auth/login, POST} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 12744  - [39m18/07/2026 12:10:40 [32m    LOG[39m [38;5;3m[RoutesResolver] [39m[32mUsersController {/users}:[39m[38;5;3m +0ms[39m
+[32m[Nest] 12744  - [39m18/07/2026 12:10:40 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/users/profile, GET} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 12744  - [39m18/07/2026 12:10:40 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/users/profile, PUT} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 12744  - [39m18/07/2026 12:10:40 [32m    LOG[39m [38;5;3m[RoutesResolver] [39m[32mStatsController {/stats}:[39m[38;5;3m +0ms[39m
+[32m[Nest] 12744  - [39m18/07/2026 12:10:40 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/stats/latest, GET} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 12744  - [39m18/07/2026 12:10:40 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/stats/all, GET} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 12744  - [39m18/07/2026 12:10:40 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/stats, POST} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 12744  - [39m18/07/2026 12:10:40 [32m    LOG[39m [38;5;3m[RoutesResolver] [39m[32mMatchesController {/matches}:[39m[38;5;3m +0ms[39m
+[32m[Nest] 12744  - [39m18/07/2026 12:10:40 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/matches/live, GET} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 12744  - [39m18/07/2026 12:10:40 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/matches/upcoming, GET} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 12744  - [39m18/07/2026 12:10:40 [32m    LOG[39m [38;5;3m[RoutesResolver] [39m[32mNewsController {/news}:[39m[38;5;3m +0ms[39m
+[32m[Nest] 12744  - [39m18/07/2026 12:10:40 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/news, GET} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 12744  - [39m18/07/2026 12:10:40 [32m    LOG[39m [38;5;3m[RoutesResolver] [39m[32mVideosController {/videos}:[39m[38;5;3m +0ms[39m
+[32m[Nest] 12744  - [39m18/07/2026 12:10:40 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/videos/upload, POST} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 12744  - [39m18/07/2026 12:10:40 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/videos, GET} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 12744  - [39m18/07/2026 12:10:40 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/videos/my-videos, GET} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 12744  - [39m18/07/2026 12:10:40 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/videos/:id, GET} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 12744  - [39m18/07/2026 12:10:40 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/videos/:id/stream, GET} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 12744  - [39m18/07/2026 12:10:40 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/videos/:id, DELETE} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 12744  - [39m18/07/2026 12:10:40 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/videos/:id/analyze, POST} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 12744  - [39m18/07/2026 12:10:40 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/videos/:id/analysis-status, GET} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 12744  - [39m18/07/2026 12:10:40 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/videos/:id/analysis, GET} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 12744  - [39m18/07/2026 12:10:40 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/videos/:id/analyzed-stream, GET} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 12744  - [39m18/07/2026 12:10:40 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/videos/:id/reset-analysis, POST} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 12744  - [39m18/07/2026 12:10:40 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/videos/:id/save-analysis, POST} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 12744  - [39m18/07/2026 12:10:40 [32m    LOG[39m [38;5;3m[RoutesResolver] [39m[32mCoachController {/coach}:[39m[38;5;3m +0ms[39m
+[32m[Nest] 12744  - [39m18/07/2026 12:10:40 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/coach/insights, GET} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 12744  - [39m18/07/2026 12:10:40 [32m    LOG[39m [38;5;3m[RoutesResolver] [39m[32mTrainingScheduleController {/coach/training-schedule}:[39m[38;5;3m +0ms[39m
+[32m[Nest] 12744  - [39m18/07/2026 12:10:40 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/coach/training-schedule, GET} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 12744  - [39m18/07/2026 12:10:40 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/coach/training-schedule, POST} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 12744  - [39m18/07/2026 12:10:40 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/coach/training-schedule/regenerate, POST} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 12744  - [39m18/07/2026 12:10:40 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/coach/training-schedule, DELETE} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 12744  - [39m18/07/2026 12:10:40 [32m    LOG[39m [38;5;3m[RoutesResolver] [39m[32mCoachTacticsBoardController {/coach/tactics-board}:[39m[38;5;3m +0ms[39m
+[32m[Nest] 12744  - [39m18/07/2026 12:10:40 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/coach/tactics-board, GET} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 12744  - [39m18/07/2026 12:10:40 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/coach/tactics-board, POST} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 12744  - [39m18/07/2026 12:10:40 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/coach/tactics-board/reset, POST} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 12744  - [39m18/07/2026 12:10:40 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/coach/tactics-board, DELETE} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 12744  - [39m18/07/2026 12:10:40 [32m    LOG[39m [38;5;3m[NestApplication] [39m[32mNest application successfully started[39m[38;5;3m +2ms[39m
+
+==================================================
+🚀 Pitch Sense API running on http://localhost:3000
+📹 Video upload endpoint: http://localhost:3000/videos/upload
+⚙️  Analysis API proxy: Python service on port 8000
+==================================================
+

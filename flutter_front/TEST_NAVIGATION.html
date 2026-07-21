@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Pitch Sense - Navigation Test</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #1a1a1a;
+            color: #e0e0e0;
+            padding: 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .header {
+            background: #2d2d2d;
+            padding: 20px;
+            border-left: 4px solid #e61919;
+            margin-bottom: 30px;
+        }
+        .header h1 {
+            margin: 0 0 10px 0;
+            color: #e61919;
+        }
+        .section {
+            background: #2d2d2d;
+            padding: 20px;
+            margin-bottom: 20px;
+            border: 1px solid #444;
+        }
+        .section h2 {
+            color: #f6e611;
+            margin-top: 0;
+        }
+        .status {
+            display: inline-block;
+            padding: 5px 10px;
+            border-radius: 3px;
+            font-weight: bold;
+            margin-right: 10px;
+        }
+        .status.ok {
+            background: #2d5016;
+            color: #8bc34a;
+        }
+        .status.error {
+            background: #5d1f1f;
+            color: #ff6b6b;
+        }
+        .status.warning {
+            background: #5d4a1f;
+            color: #ffeb3b;
+        }
+        button {
+            background: #e61919;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            cursor: pointer;
+            font-size: 16px;
+            margin: 5px;
+        }
+        button:hover {
+            background: #ff2525;
+        }
+        .test-result {
+            margin: 10px 0;
+            padding: 10px;
+            background: #1a1a1a;
+            border-left: 3px solid #666;
+        }
+        .console-output {
+            background: #000;
+            color: #0f0;
+            padding: 10px;
+            font-family: 'Courier New', monospace;
+            font-size: 12px;
+            max-height: 300px;
+            overflow-y: auto;
+            white-space: pre-wrap;
+        }
+        .checklist {
+            list-style: none;
+            padding: 0;
+        }
+        .checklist li {
+            padding: 8px;
+            margin: 5px 0;
+            background: #1a1a1a;
+            cursor: pointer;
+        }
+        .checklist li:hover {
+            background: #333;
+        }
+        .checklist li.checked {
+            background: #2d5016;
+            text-decoration: line-through;
+        }
+        iframe {
+            width: 100%;
+            height: 600px;
+            border: 2px solid #444;
+            background: white;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>🎯 Pitch Sense - Navigation Test Dashboard</h1>
+        <p>Use this page to test and verify the navigation is working correctly</p>
+    </div>
+
+    <div class="section">
+        <h2>📊 Quick Status Check</h2>
+        <div id="statusCheck">
+            <button onclick="checkStatus()">🔍 Run Status Check</button>
+            <button onclick="openApp()">🚀 Open App in New Tab</button>
+            <button onclick="clearBrowserCache()">🗑️ Clear Cache Instructions</button>
+        </div>
+        <div id="statusResults" style="margin-top: 20px;"></div>
+    </div>
+
+    <div class="section">
+        <h2>✅ Navigation Checklist</h2>
+        <p>Click each item after you've verified it works:</p>
+        <ul class="checklist">
+            <li onclick="toggleCheck(this)">☐ 1. App loads at http://localhost:8080</li>
+            <li onclick="toggleCheck(this)">☐ 2. Dashboard (Hub) shows first with live match card</li>
+            <li onclick="toggleCheck(this)">☐ 3. Click "Analysis" tab - shows video player with scanline</li>
+            <li onclick="toggleCheck(this)">☐ 4. Click "Match" tab - shows match timeline/stats/lineups</li>
+            <li onclick="toggleCheck(this)">☐ 5. Click "Coach" tab - shows formation board (4-3-3)</li>
+            <li onclick="toggleCheck(this)">☐ 6. Click "News" tab - shows category filters</li>
+            <li onclick="toggleCheck(this)">☐ 7. Click "Hub" again - returns to Dashboard</li>
+            <li onclick="toggleCheck(this)">☐ 8. All transitions are INSTANT (no delays)</li>
+            <li onclick="toggleCheck(this)">☐ 9. Bottom nav highlights correct icon for each tab</li>
+            <li onclick="toggleCheck(this)">☐ 10. No console errors (press F12 to check)</li>
+        </ul>
+        <button onclick="resetChecklist()">Reset Checklist</button>
+    </div>
+
+    <div class="section">
+        <h2>🐛 Common Issues & Solutions</h2>
+        <div class="test-result">
+            <strong>Issue: Navigation doesn't switch screens</strong>
+            <p>✅ Solution: Hard refresh browser (Ctrl+Shift+R) or clear cache</p>
+        </div>
+        <div class="test-result">
+            <strong>Issue: Icons/Images don't load (404 errors)</strong>
+            <p>✅ Solution: This is cosmetic - navigation still works. Rebuild Docker to fix.</p>
+        </div>
+        <div class="test-result">
+            <strong>Issue: Blank white screen</strong>
+            <p>✅ Solution: Check Console (F12) for errors. Likely a widget error.</p>
+        </div>
+        <div class="test-result">
+            <strong>Issue: Old version showing</strong>
+            <p>✅ Solution: Use http://127.0.0.1:8080 instead of localhost:8080</p>
+        </div>
+    </div>
+
+    <div class="section">
+        <h2>🔧 Manual Test Steps</h2>
+        <ol>
+            <li><strong>Open app:</strong> <a href="http://localhost:8080" target="_blank" style="color: #f6e611;">http://localhost:8080</a></li>
+            <li><strong>Open DevTools:</strong> Press <code>F12</code> in browser</li>
+            <li><strong>Go to Console tab:</strong> Look for red errors</li>
+            <li><strong>Click each bottom nav icon:</strong> Hub → Analysis → Match → Coach → News</li>
+            <li><strong>Verify screens switch:</strong> Each should show different content</li>
+            <li><strong>Check transitions:</strong> Should be instant (no loading)</li>
+        </ol>
+    </div>
+
+    <div class="section">
+        <h2>🎬 Expected Screen Content</h2>
+        <div class="test-result">
+            <strong>1. Dashboard (Hub):</strong> Live match card (LIV 2-1 ARS), AI Player Analysis, Stats grid, News feed
+        </div>
+        <div class="test-result">
+            <strong>2. Analysis:</strong> Video player with animated scanline, 4 metric cards, Heatmap, AI recommendations
+        </div>
+        <div class="test-result">
+            <strong>3. Match Center:</strong> Three tabs (Timeline, Stats, Lineups), Match events list
+        </div>
+        <div class="test-result">
+            <strong>4. Coach:</strong> 4-3-3 Formation board with 11 players, Drill recommendations, Training schedule
+        </div>
+        <div class="test-result">
+            <strong>5. News:</strong> Category filter chips, Featured hero story, News articles list, Live scores
+        </div>
+    </div>
+
+    <div class="section">
+        <h2>📱 Test in App Preview</h2>
+        <p>App preview (may not work in iframe due to CORS):</p>
+        <iframe id="appPreview" src="http://localhost:8080"></iframe>
+    </div>
+
+    <div class="section">
+        <h2>💻 Docker Commands</h2>
+        <div class="console-output">
+# Check if container is running
+docker ps | findstr "pitch_sense_app"
+
+# View logs
+docker-compose logs -f
+
+# Restart container
+docker-compose restart
+
+# Full rebuild
+docker-compose down
+docker-compose build
+docker-compose up -d
+        </div>
+    </div>
+
+    <script>
+        function toggleCheck(element) {
+            element.classList.toggle('checked');
+            const checked = element.classList.contains('checked');
+            element.textContent = checked 
+                ? element.textContent.replace('☐', '☑') 
+                : element.textContent.replace('☑', '☐');
+        }
+
+        function resetChecklist() {
+            document.querySelectorAll('.checklist li').forEach(item => {
+                item.classList.remove('checked');
+                item.textContent = item.textContent.replace('☑', '☐');
+            });
+        }
+
+        function checkStatus() {
+            const results = document.getElementById('statusResults');
+            results.innerHTML = '<p>Checking status...</p>';
+            
+            fetch('http://localhost:8080')
+                .then(response => {
+                    if (response.ok) {
+                        results.innerHTML = `
+                            <div class="test-result">
+                                <span class="status ok">✓ OK</span>
+                                <strong>Server is responding</strong>
+                                <p>HTTP Status: ${response.status} ${response.statusText}</p>
+                                <p>App should be accessible at: <a href="http://localhost:8080" target="_blank" style="color: #f6e611;">http://localhost:8080</a></p>
+                            </div>
+                        `;
+                    } else {
+                        results.innerHTML = `
+                            <div class="test-result">
+                                <span class="status error">✗ ERROR</span>
+                                <strong>Server returned error</strong>
+                                <p>HTTP Status: ${response.status} ${response.statusText}</p>
+                                <p>Try: docker-compose restart</p>
+                            </div>
+                        `;
+                    }
+                })
+                .catch(error => {
+                    results.innerHTML = `
+                        <div class="test-result">
+                            <span class="status error">✗ ERROR</span>
+                            <strong>Cannot reach server</strong>
+                            <p>Error: ${error.message}</p>
+                            <p>Make sure Docker is running: <code>docker-compose up -d</code></p>
+                        </div>
+                    `;
+                });
+        }
+
+        function openApp() {
+            window.open('http://localhost:8080', '_blank');
+        }
+
+        function clearBrowserCache() {
+            alert(`To clear browser cache:
+
+Chrome/Edge:
+1. Press Ctrl+Shift+Del
+2. Select "Cached images and files"
+3. Click "Clear data"
+
+OR
+
+Hard refresh: Press Ctrl+Shift+R
+
+OR
+
+Use incognito/private mode`);
+        }
+
+        // Auto-check status on load
+        window.addEventListener('load', () => {
+            setTimeout(checkStatus, 1000);
+        });
+    </script>
+</body>
+</html>

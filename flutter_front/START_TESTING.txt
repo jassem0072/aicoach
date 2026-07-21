@@ -1,0 +1,133 @@
+========================================
+  PITCH SENSE - START TESTING HERE
+========================================
+
+QUICK START:
+------------
+Double-click: QUICK_TEST.bat
+
+This will automatically:
+✓ Check code structure
+✓ Verify all files exist
+✓ Check Docker status
+✓ Open browser
+✓ Open test dashboard
+
+Takes 10 seconds!
+
+
+ALL TEST SCRIPTS:
+-----------------
+1. QUICK_TEST.bat           (Fast - 10 sec)
+2. test_app.bat             (Full rebuild - 3 min)
+3. diagnose_navigation.bat  (Diagnostic - 30 sec)
+4. TEST_NAVIGATION.html     (Interactive - Manual)
+5. show_app_shell.bat       (Show code - 5 sec)
+
+
+WHAT TO TEST:
+-------------
+Open http://localhost:8080
+
+Click these bottom nav icons:
+→ Hub (dashboard)
+→ Analysis (video player)
+→ Match (timeline)
+→ Coach (formation)
+→ News (filters)
+
+Each should show DIFFERENT content
+Transitions should be INSTANT
+
+
+IF NAVIGATION WORKS:
+--------------------
+✓ Screens switch when clicking tabs
+✓ No delays or loading
+✓ Each screen shows unique content
+✓ Bottom nav highlights selected tab
+✓ No red errors in console (F12)
+
+→ YOU'RE DONE! Navigation is working!
+
+
+IF NAVIGATION BROKEN:
+---------------------
+1. Press F12 in browser
+2. Look for RED errors in Console
+3. Run: diagnose_navigation.bat
+4. Check output for [FAIL] or [ERROR]
+5. If found, run: test_app.bat
+
+
+COMMON ISSUES:
+--------------
+Issue: Old version showing
+Fix: Press Ctrl+Shift+R (hard refresh)
+
+Issue: Blank white screen  
+Fix: Check F12 Console for errors
+
+Issue: Container not running
+Fix: docker-compose up -d
+
+Issue: Navigation stuck
+Fix: Run test_app.bat (full rebuild)
+
+
+QUICK COMMANDS:
+---------------
+# Start Docker
+docker-compose up -d
+
+# Stop Docker
+docker-compose down
+
+# View logs
+docker-compose logs -f
+
+# Full rebuild
+docker-compose down
+docker-compose build
+docker-compose up -d
+
+
+TEST CHECKLIST:
+---------------
+□ Run QUICK_TEST.bat
+□ Browser opens to localhost:8080
+□ App loads (not blank)
+□ Press F12, check Console
+□ No RED errors
+□ Click Analysis tab
+□ Video player shows
+□ Click Coach tab
+□ Formation board shows
+□ Click News tab
+□ Category filters show
+□ Click Hub tab
+□ Back to dashboard
+
+If ALL checked = WORKING! 🎉
+
+
+CURRENT STATUS:
+---------------
+✓ Code structure: CORRECT (IndexedStack)
+✓ All screens: IMPLEMENTED
+✓ Docker config: READY
+✓ Build status: SUCCESS
+
+→ Navigation SHOULD be working!
+
+
+NEED MORE HELP?
+---------------
+Read: TEST_README.md (detailed guide)
+Read: RUN_TESTS.md (step-by-step)
+Open: TEST_NAVIGATION.html (visual)
+
+
+========================================
+RUN THIS NOW: QUICK_TEST.bat
+========================================

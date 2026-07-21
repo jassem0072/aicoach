@@ -1,0 +1,487 @@
+﻿{
+    "hasData":  true,
+    "tacticalSummary":  {
+                            "formation":  "3-5-2",
+                            "style":  "Attacking",
+                            "attackRating":  78,
+                            "possessionRating":  94,
+                            "pressingRating":  88,
+                            "summary":  "The team exhibited overwhelming dominance with 84.4% ball control, circulating possession primarily in the middle third (47.5%). While defensive stability and recycling of possession were exceptional, translating this massive possession dominance into more consistent attacking-third penetration is the primary developmental goal."
+                        },
+    "drillRecommendations":  [
+                                 {
+                                     "title":  "Final Third Penetration",
+                                     "description":  "A tactical pattern-of-play drill focusing on transitioning the ball from central midfield to wide players and overlapping runners to penetrate deep defensive blocks.",
+                                     "icon":  "directions_run",
+                                     "duration":  "25 mins",
+                                     "difficulty":  "MEDIUM"
+                                 },
+                                 {
+                                     "title":  "Overload \u0026 Decoy Runs",
+                                     "description":  "Small-sided game where players must create 3v2 situations in wide zones before crossing to attackers making near and far post runs.",
+                                     "icon":  "bolt",
+                                     "duration":  "20 mins",
+                                     "difficulty":  "HIGH"
+                                 },
+                                 {
+                                     "title":  "Counter-Pressing in Possession Loss",
+                                     "description":  "A transitional rondo focusing on immediate pressure within 3 seconds of losing the ball to sustain attacking pressure in the opponent\u0027s half.",
+                                     "icon":  "fitness_center",
+                                     "duration":  "15 mins",
+                                     "difficulty":  "MEDIUM"
+                                 }
+                             ],
+    "trainingSchedule":  [
+                             {
+                                 "day":  "Monday",
+                                 "session":  "Possession Circulation \u0026 Positioning",
+                                 "time":  "10:00 AM",
+                                 "isActive":  true
+                             },
+                             {
+                                 "day":  "Tuesday",
+                                 "session":  "Final Third Penetration Drill",
+                                 "time":  "10:00 AM",
+                                 "isActive":  true
+                             },
+                             {
+                                 "day":  "Wednesday",
+                                 "session":  "Overload \u0026 Decoy Runs Practice",
+                                 "time":  "10:30 AM",
+                                 "isActive":  true
+                             },
+                             {
+                                 "day":  "Thursday",
+                                 "session":  "Counter-Pressing in Transition",
+                                 "time":  "09:30 AM",
+                                 "isActive":  true
+                             },
+                             {
+                                 "day":  "Friday",
+                                 "session":  "Tactical Match Simulation (11v11)",
+                                 "time":  "11:00 AM",
+                                 "isActive":  true
+                             }
+                         ],
+    "playerActivity":  [
+                           {
+                               "playerId":  1,
+                               "team":  1,
+                               "ballTouches":  118,
+                               "framesTracked":  0,
+                               "timeOnPitch":  0,
+                               "avgZone":  "Unknown",
+                               "activityLabel":  "Support Role",
+                               "intensityLabel":  "High Involvement",
+                               "role":  "LCB"
+                           },
+                           {
+                               "playerId":  2,
+                               "team":  1,
+                               "ballTouches":  211,
+                               "framesTracked":  0,
+                               "timeOnPitch":  0,
+                               "avgZone":  "Unknown",
+                               "activityLabel":  "Support Role",
+                               "intensityLabel":  "High Involvement",
+                               "role":  "CM"
+                           },
+                           {
+                               "playerId":  3,
+                               "team":  1,
+                               "ballTouches":  29,
+                               "framesTracked":  0,
+                               "timeOnPitch":  0,
+                               "avgZone":  "Unknown",
+                               "activityLabel":  "Support Role",
+                               "intensityLabel":  "High Involvement",
+                               "role":  "LM"
+                           },
+                           {
+                               "playerId":  5,
+                               "team":  1,
+                               "ballTouches":  157,
+                               "framesTracked":  0,
+                               "timeOnPitch":  0,
+                               "avgZone":  "Unknown",
+                               "activityLabel":  "Support Role",
+                               "intensityLabel":  "High Involvement",
+                               "role":  "CM"
+                           },
+                           {
+                               "playerId":  6,
+                               "team":  1,
+                               "ballTouches":  60,
+                               "framesTracked":  0,
+                               "timeOnPitch":  0,
+                               "avgZone":  "Unknown",
+                               "activityLabel":  "Support Role",
+                               "intensityLabel":  "High Involvement",
+                               "role":  "CM"
+                           },
+                           {
+                               "playerId":  7,
+                               "team":  1,
+                               "ballTouches":  167,
+                               "framesTracked":  0,
+                               "timeOnPitch":  0,
+                               "avgZone":  "Unknown",
+                               "activityLabel":  "Support Role",
+                               "intensityLabel":  "High Involvement",
+                               "role":  "CM"
+                           },
+                           {
+                               "playerId":  8,
+                               "team":  1,
+                               "ballTouches":  54,
+                               "framesTracked":  0,
+                               "timeOnPitch":  0,
+                               "avgZone":  "Unknown",
+                               "activityLabel":  "Support Role",
+                               "intensityLabel":  "High Involvement",
+                               "role":  "LM"
+                           },
+                           {
+                               "playerId":  18,
+                               "team":  1,
+                               "ballTouches":  94,
+                               "framesTracked":  0,
+                               "timeOnPitch":  0,
+                               "avgZone":  "Unknown",
+                               "activityLabel":  "Support Role",
+                               "intensityLabel":  "High Involvement",
+                               "role":  "CM"
+                           },
+                           {
+                               "playerId":  19,
+                               "team":  1,
+                               "ballTouches":  119,
+                               "framesTracked":  0,
+                               "timeOnPitch":  0,
+                               "avgZone":  "Unknown",
+                               "activityLabel":  "Support Role",
+                               "intensityLabel":  "High Involvement",
+                               "role":  "CM"
+                           },
+                           {
+                               "playerId":  25,
+                               "team":  1,
+                               "ballTouches":  38,
+                               "framesTracked":  0,
+                               "timeOnPitch":  0,
+                               "avgZone":  "Unknown",
+                               "activityLabel":  "Support Role",
+                               "intensityLabel":  "High Involvement",
+                               "role":  "CM"
+                           },
+                           {
+                               "playerId":  27,
+                               "team":  1,
+                               "ballTouches":  35,
+                               "framesTracked":  0,
+                               "timeOnPitch":  0,
+                               "avgZone":  "Unknown",
+                               "activityLabel":  "Support Role",
+                               "intensityLabel":  "High Involvement",
+                               "role":  "CM"
+                           },
+                           {
+                               "playerId":  31,
+                               "team":  1,
+                               "ballTouches":  2,
+                               "framesTracked":  0,
+                               "timeOnPitch":  0,
+                               "avgZone":  "Unknown",
+                               "activityLabel":  "Support Role",
+                               "intensityLabel":  "Sporadic Involvement",
+                               "role":  "CM"
+                           },
+                           {
+                               "playerId":  35,
+                               "team":  1,
+                               "ballTouches":  0,
+                               "framesTracked":  0,
+                               "timeOnPitch":  0,
+                               "avgZone":  "Unknown",
+                               "activityLabel":  "Support Role",
+                               "intensityLabel":  "Support Role",
+                               "role":  "CM"
+                           },
+                           {
+                               "playerId":  37,
+                               "team":  1,
+                               "ballTouches":  15,
+                               "framesTracked":  0,
+                               "timeOnPitch":  0,
+                               "avgZone":  "Unknown",
+                               "activityLabel":  "Support Role",
+                               "intensityLabel":  "Regular Involvement",
+                               "role":  "RM"
+                           }
+                       ],
+    "roleExercises":  [
+                          {
+                              "role":  "GK",
+                              "exercise":  {
+                                               "title":  "Sweeper-Keeper Build-Up",
+                                               "focus":  "Distribution",
+                                               "description":  "Distributing short and intermediate ground passes to the three center-backs under varying levels of passive pressure.",
+                                               "duration":  "15 mins",
+                                               "difficulty":  "LOW"
+                                           }
+                          },
+                          {
+                              "role":  "LCB",
+                              "exercise":  {
+                                               "title":  "Wide Build-Up \u0026 Spacing",
+                                               "focus":  "Passing and Positioning",
+                                               "description":  "Practicing progressive vertical passes into the LM or CMs while stepping wide to stretch the opposing defensive line.",
+                                               "duration":  "20 mins",
+                                               "difficulty":  "MEDIUM"
+                                           }
+                          },
+                          {
+                              "role":  "CB",
+                              "exercise":  {
+                                               "title":  "Central Pivot \u0026 Recycle",
+                                               "focus":  "Circulation",
+                                               "description":  "Receiving and quickly shifting the ball from the LCB to the RCB to change the angle of build-up and disorganize the opponent\u0027s press.",
+                                               "duration":  "15 mins",
+                                               "difficulty":  "LOW"
+                                           }
+                          },
+                          {
+                              "role":  "RCB",
+                              "exercise":  {
+                                               "title":  "Diagonal Switches",
+                                               "focus":  "Long Range Passing",
+                                               "description":  "Executing long diagonal switches to the LM to isolate opposing full-backs in 1v1 situations.",
+                                               "duration":  "20 mins",
+                                               "difficulty":  "MEDIUM"
+                                           }
+                          },
+                          {
+                              "role":  "LM",
+                              "exercise":  {
+                                               "title":  "Flank Overlaps \u0026 Crossing",
+                                               "focus":  "Crossing and Dribbling",
+                                               "description":  "Overlapping with CMs to receive high-possession passes in the final third and delivering accurate low cutbacks.",
+                                               "duration":  "25 mins",
+                                               "difficulty":  "HIGH"
+                                           }
+                          },
+                          {
+                              "role":  "CM",
+                              "exercise":  {
+                                               "title":  "Receiving on the Half-Turn",
+                                               "focus":  "Turning Under Pressure",
+                                               "description":  "Receiving passes from central defenders on the half-turn and making immediate forward entry passes into strikers.",
+                                               "duration":  "25 mins",
+                                               "difficulty":  "HIGH"
+                                           }
+                          },
+                          {
+                              "role":  "RM",
+                              "exercise":  {
+                                               "title":  "Inside Cut and Shoot",
+                                               "focus":  "Attacking Third Penetration",
+                                               "description":  "Dribbling inside from the wide right area to combine with a striker before taking a shot or releasing an underlapping runner.",
+                                               "duration":  "20 mins",
+                                               "difficulty":  "MEDIUM"
+                                           }
+                          },
+                          {
+                              "role":  "ST",
+                              "exercise":  {
+                                               "title":  "Hold-Up \u0026 Lay-Off Play",
+                                               "focus":  "Striker Link-up",
+                                               "description":  "Receiving central entry passes with back to goal, holding off defenders, and laying off to oncoming central midfielders.",
+                                               "duration":  "25 mins",
+                                               "difficulty":  "HIGH"
+                                           }
+                          }
+                      ],
+    "formationPositions":  {
+                               "1":  {
+                                         "x":  20.27,
+                                         "y":  45.69
+                                     },
+                               "2":  {
+                                         "x":  13.68,
+                                         "y":  39.17
+                                     },
+                               "3":  {
+                                         "x":  3.89,
+                                         "y":  18.82
+                                     },
+                               "4":  {
+                                         "x":  12.71,
+                                         "y":  51.67
+                                     },
+                               "5":  {
+                                         "x":  7.09,
+                                         "y":  46.66
+                                     },
+                               "6":  {
+                                         "x":  7.2,
+                                         "y":  23.82
+                                     },
+                               "7":  {
+                                         "x":  16.75,
+                                         "y":  25.15
+                                     },
+                               "8":  {
+                                         "x":  15.33,
+                                         "y":  5.73
+                                     },
+                               "14":  {
+                                          "x":  21.13,
+                                          "y":  68
+                                      },
+                               "15":  {
+                                          "x":  19.29,
+                                          "y":  67.96
+                                      },
+                               "16":  {
+                                          "x":  16.65,
+                                          "y":  63.16
+                                      },
+                               "18":  {
+                                          "x":  2.87,
+                                          "y":  37.06
+                                      },
+                               "19":  {
+                                          "x":  7.72,
+                                          "y":  38.07
+                                      },
+                               "21":  {
+                                          "x":  13.72,
+                                          "y":  12.48
+                                      },
+                               "25":  {
+                                          "x":  11.38,
+                                          "y":  22.87
+                                      },
+                               "26":  {
+                                          "x":  19.83,
+                                          "y":  12.69
+                                      },
+                               "27":  {
+                                          "x":  3.41,
+                                          "y":  31.17
+                                      },
+                               "31":  {
+                                          "x":  8.01,
+                                          "y":  46.57
+                                      },
+                               "35":  {
+                                          "x":  12.21,
+                                          "y":  51.74
+                                      },
+                               "37":  {
+                                          "x":  6,
+                                          "y":  59.77
+                                      }
+                           },
+    "playerStats":  [
+                        {
+                            "playerId":  2,
+                            "role":  "CM",
+                            "ballTouches":  211,
+                            "timeOnPitch":  0,
+                            "avgZone":  "Unknown"
+                        },
+                        {
+                            "playerId":  7,
+                            "role":  "CM",
+                            "ballTouches":  167,
+                            "timeOnPitch":  0,
+                            "avgZone":  "Unknown"
+                        },
+                        {
+                            "playerId":  5,
+                            "role":  "CM",
+                            "ballTouches":  157,
+                            "timeOnPitch":  0,
+                            "avgZone":  "Unknown"
+                        },
+                        {
+                            "playerId":  19,
+                            "role":  "CM",
+                            "ballTouches":  119,
+                            "timeOnPitch":  0,
+                            "avgZone":  "Unknown"
+                        },
+                        {
+                            "playerId":  1,
+                            "role":  "LCB",
+                            "ballTouches":  118,
+                            "timeOnPitch":  0,
+                            "avgZone":  "Unknown"
+                        },
+                        {
+                            "playerId":  18,
+                            "role":  "CM",
+                            "ballTouches":  94,
+                            "timeOnPitch":  0,
+                            "avgZone":  "Unknown"
+                        },
+                        {
+                            "playerId":  6,
+                            "role":  "CM",
+                            "ballTouches":  60,
+                            "timeOnPitch":  0,
+                            "avgZone":  "Unknown"
+                        },
+                        {
+                            "playerId":  8,
+                            "role":  "LM",
+                            "ballTouches":  54,
+                            "timeOnPitch":  0,
+                            "avgZone":  "Unknown"
+                        },
+                        {
+                            "playerId":  25,
+                            "role":  "CM",
+                            "ballTouches":  38,
+                            "timeOnPitch":  0,
+                            "avgZone":  "Unknown"
+                        },
+                        {
+                            "playerId":  27,
+                            "role":  "CM",
+                            "ballTouches":  35,
+                            "timeOnPitch":  0,
+                            "avgZone":  "Unknown"
+                        },
+                        {
+                            "playerId":  3,
+                            "role":  "LM",
+                            "ballTouches":  29,
+                            "timeOnPitch":  0,
+                            "avgZone":  "Unknown"
+                        },
+                        {
+                            "playerId":  35,
+                            "role":  "CM",
+                            "ballTouches":  0,
+                            "timeOnPitch":  0,
+                            "avgZone":  "Unknown"
+                        },
+                        {
+                            "playerId":  37,
+                            "role":  "RM",
+                            "ballTouches":  15,
+                            "timeOnPitch":  0,
+                            "avgZone":  "Unknown"
+                        },
+                        {
+                            "playerId":  31,
+                            "role":  "CM",
+                            "ballTouches":  2,
+                            "timeOnPitch":  0,
+                            "avgZone":  "Unknown"
+                        }
+                    ],
+    "cachedAt":  "2026-07-18T09:11:26.000Z"
+}

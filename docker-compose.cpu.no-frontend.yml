@@ -1,0 +1,90 @@
+# CPU-ONLY VERSION - WITHOUT FRONTEND
+# Use this to test backend/analysis without waiting for Flutter build
+# Run with: docker compose -f docker-compose.cpu.no-frontend.yml up -d
+
+services:
+  # PostgreSQL Database
+  postgres:
+    image: postgres:15-alpine
+    container_name: aicoach-postgres
+    environment:
+      POSTGRES_DB: pitch_sense
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres123
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    networks:
+      - aicoach-network
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # Python Analysis API (CPU ONLY)
+  analysis-api:
+    build:
+      context: ./football_analysis-main
+      dockerfile: Dockerfile.cpu
+    container_name: aicoach-analysis
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./backend/uploads:/app/uploads
+      - ./backend/uploads/analyzed:/app/output
+    environment:
+      - PYTHONUNBUFFERED=1
+      - FORCE_CPU=1
+      # Normalized pitch rectangle "x1,y1,x2,y2" (0..1) bounding the two team
+      # formations; excludes sideline subs/coaches/staff. Tune to land on ~22-23.
+      - ANALYSIS_PITCH_ROI=0.05,0.04,0.95,0.88
+      # Max frames analyzed (memory/time cap). 0 = ENTIRE video. The pipeline
+      # currently loads every frame into RAM at once, so a full 15-min 720p
+      # clip needs ~40GB RAM + a GPU; on CPU it is also extremely slow.
+      - ANALYSIS_MAX_FRAMES=180
+    networks:
+      - aicoach-network
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+    restart: unless-stopped
+
+  # NestJS Backend
+  backend:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    container_name: aicoach-backend
+    ports:
+      - "3000:3000"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      analysis-api:
+        condition: service_healthy
+    environment:
+      - NODE_ENV=production
+      - DATABASE_URL=postgresql://postgres:postgres123@postgres:5432/pitch_sense
+      - ANALYSIS_API_URL=http://aicoach-analysis:8000
+      - JWT_SECRET=your-secret-key-change-in-production
+      - JWT_EXPIRATION=7d
+    volumes:
+      - ./backend/uploads:/app/uploads
+    networks:
+      - aicoach-network
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:3000"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+networks:
+  aicoach-network:
+    driver: bridge
+
+volumes:
+  postgres_data:

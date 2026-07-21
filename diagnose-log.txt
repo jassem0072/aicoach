@@ -1,0 +1,89 @@
+AiCoach Diagnostics 
+Generated: 13/07/2026  9:32:37,22 
+============================================ 
+ 
+=== [1] Tooling versions === 
+--- py --version --- 
+Python 3.14.2
+--- node --version --- 
+v24.14.1
+--- npm --version --- 
+11.8.0
+--- where flutter --- 
+C:\flutter\bin\flutter
+C:\flutter\bin\flutter.bat
+ 
+=== [2] torch / ultralytics installed? === 
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+    import torch, ultralytics; print('ML OK', torch.__version__, ultralytics.__version__)
+    ^^^^^^^^^^^^^^^^^^^^^^^^^
+ModuleNotFoundError: No module named 'torch'
+ 
+=== [3] imageio-ffmpeg present? === 
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+    from imageio_ffmpeg import get_ffmpeg_exe; print('FFMPEG', get_ffmpeg_exe())
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ModuleNotFoundError: No module named 'imageio_ffmpeg'
+ 
+=== [4] analysis_api imports? === 
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+    import analysis_api; print('IMPORT_OK torch_available=', analysis_api.TORCH_AVAILABLE, 'model=', analysis_api.MODEL_PATH)
+    ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER\AiCoach\football_analysis-main\analysis_api.py", line 32, in <module>
+    from trackers import Tracker
+  File "C:\Users\USER\AiCoach\football_analysis-main\trackers\__init__.py", line 1, in <module>
+    from .tracker import Tracker
+  File "C:\Users\USER\AiCoach\football_analysis-main\trackers\tracker.py", line 1, in <module>
+    from ultralytics import YOLO
+  File "C:\Users\USER\AppData\Local\Programs\Python\Python314\Lib\site-packages\ultralytics\__init__.py", line 13, in <module>
+    from ultralytics.utils import ASSETS, SETTINGS
+  File "C:\Users\USER\AppData\Local\Programs\Python\Python314\Lib\site-packages\ultralytics\utils\__init__.py", line 26, in <module>
+    import torch
+ModuleNotFoundError: No module named 'torch'
+ 
+=== [5] Backend TypeScript compile === 
+tsc exit code: 0 
+ 
+=== [6] Analysis pipeline end-to-end test === 
+============================================
+  AiCoach - Analysis Pipeline Test
+============================================
+
+==> Checking analysis service at http://127.0.0.1:8000
+  [OK]   Service healthy
+  model           : yolov8n.pt
+  torch_available : 
+  stub_mode       : 
+  torch/ultralytics not installed -> forcing use_stubs=true
+
+==> Generating synthetic test video
+  [OK]   Created pipeline_test.avi (120 KB)
+
+==> Triggering analysis (use_stubs=True)
+  [FAIL] Analyze request failed: {"detail":"Video file not found: C:/Users/USER/AiCoach/football_analysis-main/input_videos/pipeline_test.avi"}
+test-analysis exit code: 1 
+ 
+=== [7] Leftover test video? === 
+LEFTOVER: pipeline_test.avi still exists 
+ 
+=== [8] output_videos contents === 
+ Le volume dans le lecteur C n'a pas de nom.
+ Le num‚ro de s‚rie du volume est 2EE4-DE0F
+
+ R‚pertoire de C:\Users\USER\AiCoach\football_analysis-main\output_videos
+
+13/07/2026  08:59    <DIR>          .
+13/07/2026  06:19    <DIR>          ..
+13/07/2026  08:59           292ÿ368 analyzed_9c991e39.avi
+13/07/2026  08:59           285ÿ827 analyzed_9c991e39.mp4
+13/07/2026  08:57           292ÿ368 analyzed_test123.avi
+13/07/2026  08:57           285ÿ827 analyzed_test123.mp4
+08/07/2026  19:42             2ÿ683 cropped_image.jpg
+08/07/2026  19:42         5ÿ849ÿ415 screenshot.png
+               6 fichier(s)        7ÿ008ÿ488 octets
+               2 R‚p(s)  21ÿ614ÿ161ÿ920 octets libres
+============================================ 
+DONE 

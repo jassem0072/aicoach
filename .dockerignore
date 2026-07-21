@@ -1,0 +1,46 @@
+# Ignore large model files — they are downloaded at runtime or mounted via volume
+*.pt
+*.pkl
+*.onnx
+*.engine
+
+# Ignore Python cache
+__pycache__/
+*.pyc
+*.pyo
+
+# Ignore node modules
+node_modules/
+
+# Ignore build outputs
+dist/
+build/
+*.egg-info/
+
+# Ignore IDE files
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Ignore OS files
+Thumbs.db
+.DS_Store
+
+# Ignore Flutter build artifacts
+flutter_front/build/
+flutter_front/.dart_tool/
+flutter_front/pubspec.lock
+
+# Ignore backend uploads/outputs (mounted as volumes)
+backend/uploads/
+backend/dist/
+
+# Ignore analysis output and stubs
+football_analysis-main/output/
+football_analysis-main/stubs/
+football_analysis-main/models/
+
+# Ignore test artifacts
+test-results/
+coverage/

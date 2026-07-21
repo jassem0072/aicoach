@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Pitch Sense | Football News Feed</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Narrow:wght@400;600;700;800&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface-container": "#20201f",
+                    "primary": "#ffb4aa",
+                    "on-tertiary-fixed": "#1c1b1b",
+                    "on-error": "#690005",
+                    "surface-bright": "#393939",
+                    "tertiary": "#c9c6c5",
+                    "primary-container": "#e61919",
+                    "on-primary-fixed": "#410001",
+                    "surface-dim": "#131313",
+                    "error": "#ffb4ab",
+                    "tertiary-fixed": "#e5e2e1",
+                    "surface-tint": "#ffb4aa",
+                    "on-secondary-container": "#6a6200",
+                    "primary-fixed-dim": "#ffb4aa",
+                    "secondary": "#fff9e4",
+                    "tertiary-container": "#767474",
+                    "tertiary-fixed-dim": "#c9c6c5",
+                    "surface-container-high": "#2a2a2a",
+                    "on-primary": "#690003",
+                    "surface-container-lowest": "#0e0e0e",
+                    "inverse-on-surface": "#313030",
+                    "on-background": "#e5e2e1",
+                    "secondary-container": "#f0e000",
+                    "on-primary-fixed-variant": "#930006",
+                    "surface": "#131313",
+                    "secondary-fixed-dim": "#d8ca00",
+                    "surface-container-highest": "#353535",
+                    "error-container": "#93000a",
+                    "surface-container-low": "#1c1b1b",
+                    "inverse-surface": "#e5e2e1",
+                    "on-tertiary": "#313030",
+                    "inverse-primary": "#c0000b",
+                    "on-primary-container": "#fffbff",
+                    "on-surface-variant": "#e8bcb6",
+                    "primary-fixed": "#ffdad5",
+                    "outline": "#ae8782",
+                    "on-error-container": "#ffdad6",
+                    "surface-variant": "#353535",
+                    "secondary-fixed": "#f6e611",
+                    "on-secondary-fixed-variant": "#4e4800",
+                    "on-secondary-fixed": "#1f1c00",
+                    "on-tertiary-fixed-variant": "#474646",
+                    "on-surface": "#e5e2e1",
+                    "on-tertiary-container": "#f7feff",
+                    "background": "#131313",
+                    "on-secondary": "#353100",
+                    "outline-variant": "#5e3f3b"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "margin-desktop": "32px",
+                    "margin-mobile": "16px",
+                    "xl": "40px",
+                    "lg": "24px",
+                    "gutter": "16px",
+                    "xs": "4px",
+                    "sm": "8px",
+                    "md": "16px",
+                    "base": "4px"
+            },
+            "fontFamily": {
+                    "body-lg": ["Archivo Narrow"],
+                    "label-sm": ["Archivo Narrow"],
+                    "headline-lg": ["Archivo Narrow"],
+                    "label-md": ["Archivo Narrow"],
+                    "headline-xl": ["Archivo Narrow"],
+                    "body-md": ["Archivo Narrow"],
+                    "headline-lg-mobile": ["Archivo Narrow"]
+            },
+            "fontSize": {
+                    "body-lg": ["18px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                    "label-sm": ["12px", {"lineHeight": "1.1", "letterSpacing": "0.1em", "fontWeight": "700"}],
+                    "headline-lg": ["32px", {"lineHeight": "1.2", "fontWeight": "700"}],
+                    "label-md": ["14px", {"lineHeight": "1.2", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                    "headline-xl": ["48px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "body-md": ["16px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                    "headline-lg-mobile": ["24px", {"lineHeight": "1.2", "fontWeight": "700"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body {
+            background-color: #131313;
+            color: #e5e2e1;
+            -webkit-font-smoothing: antialiased;
+            min-height: max(884px, 100dvh);
+        }
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .hide-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .hide-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        @keyframes progress {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(200%); }
+        }
+    </style>
+</head>
+<body class="flex flex-col min-h-screen">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 bg-surface/80 dark:bg-surface/80 backdrop-blur-xl border-b border-white/10 flex justify-between items-center px-4 h-16">
+<div class="flex items-center gap-2 active:scale-95 duration-150 cursor-pointer">
+<div class="w-8 h-8 rounded-full overflow-hidden bg-surface-container-high border border-white/10">
+<img class="w-full h-full object-cover" data-alt="A cinematic close-up of a professional football scout's profile avatar. The lighting is moody and technical, with neon reflections on their skin from nearby analytics screens. The aesthetic is high-performance and digital, matching a pitch-black UI theme." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBcAo0WwV4diRSozWPporDbtTCIHMUpG_jsf0dgaS6BZe0HYOjggFAfnDQs8Rkh8iOcu9TgOSumOxn-XPNKvZa1o1LnnLrLJV0SInZTATE5jMuxG-ZbB65oq6C3tIHqJq0UcRTslIWlaZkUGlGpnp8gKwW338OzgG4UTL8R5tMzQFMe3u2hjdQ2vRGZXE_nZrcfbX1XCec5UgZplGTRwS_osT9b34eCnnM12iTuX869gWgJtyg140XK7udUMohOhhN1_-ovGNU9PHCs"/>
+</div>
+</div>
+<h1 class="font-headline-lg text-headline-lg-mobile text-primary-container tracking-tighter uppercase">PITCH SENSE</h1>
+<button class="material-symbols-outlined text-on-surface-variant hover:bg-white/10 transition-colors p-2 active:scale-95 duration-150 rounded">
+            notifications
+        </button>
+</header>
+<!-- Main Content Canvas -->
+<main class="flex-1 pt-20 pb-24 px-4 max-w-4xl mx-auto w-full space-y-6">
+<!-- Category Filters -->
+<section class="flex gap-2 overflow-x-auto hide-scrollbar py-2">
+<button class="whitespace-nowrap px-4 py-2 border border-primary-container bg-primary-container text-on-primary-container font-label-sm text-label-sm uppercase tracking-wider">
+                All Stories
+            </button>
+<button class="whitespace-nowrap px-4 py-2 border border-white/20 hover:border-secondary-container transition-colors text-on-surface-variant font-label-sm text-label-sm uppercase tracking-wider">
+                Transfer News
+            </button>
+<button class="whitespace-nowrap px-4 py-2 border border-white/20 hover:border-secondary-container transition-colors text-on-surface-variant font-label-sm text-label-sm uppercase tracking-wider">
+                Match Reports
+            </button>
+<button class="whitespace-nowrap px-4 py-2 border border-white/20 hover:border-secondary-container transition-colors text-on-surface-variant font-label-sm text-label-sm uppercase tracking-wider">
+                Team News
+            </button>
+</section>
+<!-- Featured Story (Bento Style) -->
+<section class="group relative overflow-hidden cursor-pointer active:scale-[0.98] transition-transform duration-200">
+<div class="aspect-[16/10] w-full relative">
+<img class="absolute inset-0 w-full h-full object-cover grayscale-[0.2] group-hover:scale-105 transition-transform duration-700" data-alt="A wide-angle cinematic shot of a modern football stadium at night under heavy rain. The pitch is illuminated by blinding floodlights, casting long shadows of players in action. The atmosphere is electric and dramatic, with a high-contrast digital command center aesthetic featuring deep blacks and vibrant red/yellow hues." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAFHYCwJnDxSv01HlJop5uyxPzcXrp7oSFI3McXfXMCfmHzK2h_-8uiKFdGX7zpR7V3O_yV365vfbIZWb-xdZAms_SyOdtrKhGNaoLh6ltxasDqGJjk_mHrNsIXePr8tT20ldE5O7Dv27HbORCkU4HwiwC-HbjJBVsjRaFF9jS_xPnp7wesQ-CAiV2HHWMqLM0QUdY9GnXehg_HRibRLwpGHFwv7TJMyKeGl8t_Or2HbAbcd_BJ3yM62_ed26oD8WFp9rGoMVOeXZdF"/>
+<div class="absolute inset-0 bg-gradient-to-t from-background via-background/40 to-transparent"></div>
+<div class="absolute bottom-0 left-0 p-4 space-y-2">
+<div class="flex gap-2">
+<span class="bg-primary-container text-on-primary-container px-2 py-0.5 font-label-sm text-[10px] uppercase">Breaking</span>
+<span class="bg-secondary-container text-on-secondary-container px-2 py-0.5 font-label-sm text-[10px] uppercase">Exclusive</span>
+</div>
+<h2 class="font-headline-lg-mobile text-headline-lg-mobile text-white leading-tight max-w-md">
+                        TRANSFER RADAR: The Next European Wonderkid Tracking at 98% Pitch Precision
+                    </h2>
+<div class="flex items-center gap-2 text-on-surface-variant">
+<span class="material-symbols-outlined text-sm">schedule</span>
+<span class="font-label-sm text-label-sm">5 MINS AGO</span>
+</div>
+</div>
+</div>
+<div class="absolute top-4 right-4 h-1 w-24 bg-white/10 overflow-hidden">
+<div class="h-full bg-secondary-container w-1/2 animate-[progress_3s_infinite]"></div>
+</div>
+</section>
+<!-- News List (Vertical Cards) -->
+<section class="space-y-4">
+<h3 class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-widest border-l-2 border-primary-container pl-2">Latest Insights</h3>
+<!-- List Item 1 -->
+<div class="glass-panel flex gap-4 p-2 hover:border-primary-container/50 transition-colors group">
+<div class="w-24 h-24 flex-shrink-0 relative overflow-hidden">
+<img class="w-full h-full object-cover group-hover:scale-110 transition-transform" data-alt="A focused high-detail image of a professional soccer ball on a dark, wet pitch. The texture of the ball is highly visible with droplets of water reflecting the stadium lights." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCuMx5ce92drnvUbWJd6AMBpxXDrlLBYKgQrHCWcU7wxFGtb0q8QxQRAtkyqub3NPwBEYKFKbiKqQ-cK3Wa17dAGknyfpYQW1Spw1Ccr7VdA9c3STOQx2swT14EHye_FJ2JV8rB68BQz36tXVsE_4sZv1g1YzEb93Mm6Kh9zh8EtmZDUHIlz3cQzqkp3Sxa5mMla28Ksf2dz3yf16aINFWdT02vKUq-R9EKvk5OthVdiBJNXKaVqmMzEpMeANtPuEZ3uAPkEUXDG5yP"/>
+</div>
+<div class="flex flex-col justify-between py-1">
+<div class="space-y-1">
+<span class="text-primary-container font-label-sm text-[10px] uppercase">Match Analysis</span>
+<h4 class="font-headline-lg text-[18px] leading-tight group-hover:text-primary-container transition-colors">Tactical Breakdown: How the False 9 broke the high-press barrier</h4>
+</div>
+<div class="flex items-center gap-4 text-on-surface-variant">
+<span class="font-label-sm text-label-sm">12 MINS AGO</span>
+<span class="flex items-center gap-1 font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-xs">forum</span> 42
+                        </span>
+</div>
+</div>
+</div>
+<!-- List Item 2 -->
+<div class="glass-panel flex gap-4 p-2 hover:border-primary-container/50 transition-colors group">
+<div class="w-24 h-24 flex-shrink-0 relative overflow-hidden">
+<img class="w-full h-full object-cover group-hover:scale-110 transition-transform" data-alt="A technical close-up of a digital tablet showing a heat map of a football field. The mood is high-tech, precise, and sophisticated." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDesH9VEbKHCOi6yQSjx4Lsuq4ppnJTsLC7nkj--3PjrtlSLc1m0CwzOFa3IVKicMoJO22T4NuIkXUDkepWViwUy97QiXjWUer3bO-I_Nn-C8IE0yTFUOAUg5Uie2fh4m1hgw-qiWOeoyCKlu8khZkpfPaj5c1GoJIeOrsgYGJMRp5Y7BnZ3Jd8j6pajMD6buiaIT1_Im3tRxnTTpJSuVPySXxNmd2e5EjS2Kokk2fVamZg3ge6ZLO8Xd4buLsB-Ea4Sg_E_wMt1-rY"/>
+</div>
+<div class="flex flex-col justify-between py-1">
+<div class="space-y-1">
+<span class="text-secondary-fixed font-label-sm text-[10px] uppercase">Team News</span>
+<h4 class="font-headline-lg text-[18px] leading-tight group-hover:text-primary-container transition-colors">London Derby: Full Squad fitness report ahead of Saturday</h4>
+</div>
+<div class="flex items-center gap-4 text-on-surface-variant">
+<span class="font-label-sm text-label-sm">28 MINS AGO</span>
+<span class="flex items-center gap-1 font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-xs">forum</span> 15
+                        </span>
+</div>
+</div>
+</div>
+<!-- List Item 3 -->
+<div class="glass-panel flex gap-4 p-2 hover:border-primary-container/50 transition-colors group">
+<div class="w-24 h-24 flex-shrink-0 relative overflow-hidden">
+<img class="w-full h-full object-cover group-hover:scale-110 transition-transform" data-alt="A dramatic profile shot of a football manager standing on the sidelines. The overall aesthetic is cinematic, dark, and intense." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD7jZPpIbsE3mgGYxijW8Zxewij3RWzTIStbBoHqDvlOHWcEjTI8yEKz43bzAF4mYXujgRijcFZvRIhU6tXZmKUH5MJxkTW8KEFvmxnP9_kRXp912BYv4fRJNUV3qkHBj87kiKfgEPB71uT4kZK7VXHXcc4EOF_SJkaERIyhjP_-Q6MLLr42Ts8FfSeB54rrPxpiWzZ7z8cDYMcgXhxufFZdGuzHWLuMX0xVnAAQYaULZN1Wl6Yd8Xfbd3eF8uqPQnUn613sO01CwuN"/>
+</div>
+<div class="flex flex-col justify-between py-1">
+<div class="space-y-1">
+<span class="text-tertiary-fixed font-label-sm text-[10px] uppercase">Opinion</span>
+<h4 class="font-headline-lg text-[18px] leading-tight group-hover:text-primary-container transition-colors">Why Vertical Tiki-Taka is the new meta for Title Contenders</h4>
+</div>
+<div class="flex items-center gap-4 text-on-surface-variant">
+<span class="font-label-sm text-label-sm">1 HOUR AGO</span>
+<span class="flex items-center gap-1 font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-xs">forum</span> 89
+                        </span>
+</div>
+</div>
+</div>
+</section>
+<!-- Live Scores Ticker (Mini Bento) -->
+<section class="grid grid-cols-2 gap-2">
+<div class="glass-panel p-4 border-l-4 border-primary-container">
+<div class="flex justify-between items-center mb-2">
+<span class="bg-error-container text-on-error-container px-2 py-0.5 text-[10px] font-bold rounded-sm animate-pulse">LIVE</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">76'</span>
+</div>
+<div class="space-y-2">
+<div class="flex justify-between items-center">
+<span class="font-label-sm text-label-sm">LIV</span>
+<span class="font-headline-lg text-xl">2</span>
+</div>
+<div class="flex justify-between items-center">
+<span class="font-label-sm text-label-sm">MUN</span>
+<span class="font-headline-lg text-xl">1</span>
+</div>
+</div>
+</div>
+<div class="glass-panel p-4 flex flex-col justify-center items-center gap-1">
+<span class="material-symbols-outlined text-secondary-container text-3xl">sports_soccer</span>
+<span class="font-label-sm text-[10px] text-on-surface-variant text-center uppercase">Predict results to win analysis credits</span>
+</div>
+</section>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 w-full z-50 bg-surface/90 dark:bg-surface/90 backdrop-blur-2xl border-t border-white/10 flex justify-around items-center h-20 pb-safe px-2">
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:text-secondary-container active:scale-90 duration-150" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="font-label-sm text-label-sm mt-1">Hub</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:text-secondary-container active:scale-90 duration-150" href="#">
+<span class="material-symbols-outlined">analytics</span>
+<span class="font-label-sm text-label-sm mt-1">Analysis</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:text-secondary-container active:scale-90 duration-150" href="#">
+<span class="material-symbols-outlined">sports_soccer</span>
+<span class="font-label-sm text-label-sm mt-1">Match</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:text-secondary-container active:scale-90 duration-150" href="#">
+<span class="material-symbols-outlined">strategy</span>
+<span class="font-label-sm text-label-sm mt-1">Coach</span>
+</a>
+<!-- Active Tab: News -->
+<a class="flex flex-col items-center justify-center text-primary-container bg-primary-container/10 p-1 active:scale-90 duration-150" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">newspaper</span>
+<span class="font-label-sm text-label-sm mt-1">News</span>
+</a>
+</nav>
+<script>
+        // Simple interaction for category chips
+        const chips = document.querySelectorAll('button.font-label-sm');
+        chips.forEach(chip => {
+            chip.addEventListener('click', () => {
+                chips.forEach(c => {
+                    c.classList.remove('bg-primary-container', 'text-on-primary-container', 'border-primary-container');
+                    c.classList.add('border-white/20', 'text-on-surface-variant');
+                });
+                chip.classList.remove('border-white/20', 'text-on-surface-variant');
+                chip.classList.add('bg-primary-container', 'text-on-primary-container', 'border-primary-container');
+            });
+        });
+
+        // Parallax effect for hero image
+        window.addEventListener('scroll', () => {
+            const hero = document.querySelector('section.group img');
+            if (hero) {
+                const scrolled = window.pageYOffset;
+                hero.style.transform = `translateY(${scrolled * 0.15}px) scale(${1 + scrolled * 0.0005})`;
+            }
+        });
+    </script>
+</body></html>

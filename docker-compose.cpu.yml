@@ -1,0 +1,95 @@
+# CPU-ONLY VERSION
+# Use this if GPU passthrough is not working yet
+# Run with: docker compose -f docker-compose.cpu.yml up -d
+
+services:
+  # PostgreSQL Database
+  postgres:
+    image: postgres:15-alpine
+    container_name: aicoach-postgres
+    environment:
+      POSTGRES_DB: pitch_sense
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres123
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    networks:
+      - aicoach-network
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # Python Analysis API (CPU ONLY)
+  analysis-api:
+    build:
+      context: ./football_analysis-main
+      dockerfile: Dockerfile.cpu
+    container_name: aicoach-analysis
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./backend/uploads:/app/uploads
+      - ./backend/uploads/analyzed:/app/output
+    environment:
+      - PYTHONUNBUFFERED=1
+      - FORCE_CPU=1
+    networks:
+      - aicoach-network
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+    restart: unless-stopped
+
+  # NestJS Backend
+  backend:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    container_name: aicoach-backend
+    ports:
+      - "3000:3000"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      analysis-api:
+        condition: service_healthy
+    environment:
+      - NODE_ENV=production
+      - DATABASE_URL=postgresql://postgres:postgres123@postgres:5432/pitch_sense
+      - PYTHON_API_URL=http://analysis-api:8000
+      - JWT_SECRET=your-secret-key-change-in-production
+    volumes:
+      - ./backend/uploads:/app/uploads
+    networks:
+      - aicoach-network
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:3000"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+  # Flutter Web (Nginx serving static files)
+  frontend:
+    build:
+      context: ./flutter_front
+      dockerfile: Dockerfile
+    container_name: aicoach-frontend
+    ports:
+      - "80:80"
+    depends_on:
+      - backend
+    networks:
+      - aicoach-network
+
+networks:
+  aicoach-network:
+    driver: bridge
+
+volumes:
+  postgres_data:

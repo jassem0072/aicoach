@@ -1,0 +1,101 @@
+version: '3.8'
+
+services:
+  analysis-api:
+    build:
+      context: ./football_analysis-main
+      dockerfile: Dockerfile
+    container_name: aicoach-analysis
+    volumes:
+      - ./backend/uploads:/app/uploads
+      - ./football_analysis-main/output:/app/output
+      - ./football_analysis-main/models:/app/models
+      - ./football_analysis-main/stubs:/app/stubs
+      - ./football_analysis-main/view_transformer:/app/view_transformer:ro
+    environment:
+      - PYTHONUNBUFFERED=1
+      - ANALYSIS_SAMPLE_STRIDE=2
+      - ANALYSIS_TARGET_FRAMES=1000
+      - ANALYSIS_IMGSZ=800
+      - ANALYSIS_BATCH=2
+      - ANALYSIS_CONF=0.2
+      - ANALYSIS_TRACK_ACTIVATION=0.25
+      - ANALYSIS_TRACK_BUFFER=150
+      - ANALYSIS_MIN_TRACK_LEN=10
+      - ANALYSIS_MODEL_PATH=yolov8s.pt
+      - CUDA_VISIBLE_DEVICES=0
+      - LD_LIBRARY_PATH=/usr/local/lib/python3.10/site-packages/torchvision.libs:$LD_LIBRARY_PATH
+    networks:
+      - aicoach-network
+    deploy:
+      resources:
+        limits:
+          memory: 14g
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+    restart: unless-stopped
+
+  backend:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    container_name: aicoach-backend
+    ports:
+      - "3000:3000"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      analysis-api:
+        condition: service_healthy
+    environment:
+      - DATABASE_URL=postgresql://postgres:postgres@postgres:5432/pitch_sense
+      - DB_TYPE=postgres
+      - JWT_SECRET=supersecretkey123
+      - GEMINI_API_KEY=${GEMINI_API_KEY}
+      - FOOTBALL_API_KEY=${FOOTBALL_API_KEY:-e7568251f6097df607f87d3d76cf1d23}
+      - FOOTBALL_API_HOST=v3.football.api-sports.io
+      - PORT=3000
+      - ANALYSIS_API_URL=http://analysis-api:8000
+    volumes:
+      - ./backend/uploads:/app/uploads
+    networks:
+      - aicoach-network
+    deploy:
+      resources:
+        limits:
+          memory: 2g
+
+  postgres:
+    image: postgres:15-alpine
+    container_name: aicoach-postgres
+    ports:
+      - "5432:5432"
+    environment:
+      - POSTGRES_USER=postgres
+      - POSTGRES_PASSWORD=postgres
+      - POSTGRES_DB=pitch_sense
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    networks:
+      - aicoach-network
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+
+volumes:
+  postgres_data:
+
+networks:
+  aicoach-network:
+    driver: bridge

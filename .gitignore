@@ -11,6 +11,7 @@ backend/dist/
 flutter_front/build/
 flutter_front/.dart_tool/
 football_analysis-main/output/
+football_analysis-main/output_videos/
 football_analysis-main/nvidia_wheels/
 football_analysis-main/yolov8x.pt
 football_analysis-main/input_videos/

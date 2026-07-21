@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Pitch Sense - High-Performance Football Analytics</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Narrow:wght@400;600;700;800&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface-container": "#20201f",
+                    "primary": "#ffb4aa",
+                    "on-tertiary-fixed": "#1c1b1b",
+                    "on-error": "#690005",
+                    "surface-bright": "#393939",
+                    "tertiary": "#c9c6c5",
+                    "primary-container": "#e61919",
+                    "on-primary-fixed": "#410001",
+                    "surface-dim": "#131313",
+                    "error": "#ffb4ab",
+                    "tertiary-fixed": "#e5e2e1",
+                    "surface-tint": "#ffb4aa",
+                    "on-secondary-container": "#6a6200",
+                    "primary-fixed-dim": "#ffb4aa",
+                    "secondary": "#fff9e4",
+                    "tertiary-container": "#767474",
+                    "tertiary-fixed-dim": "#c9c6c5",
+                    "surface-container-high": "#2a2a2a",
+                    "on-primary": "#690003",
+                    "surface-container-lowest": "#0e0e0e",
+                    "inverse-on-surface": "#313030",
+                    "on-background": "#e5e2e1",
+                    "secondary-container": "#f0e000",
+                    "on-primary-fixed-variant": "#930006",
+                    "surface": "#131313",
+                    "secondary-fixed-dim": "#d8ca00",
+                    "surface-container-highest": "#353535",
+                    "error-container": "#93000a",
+                    "surface-container-low": "#1c1b1b",
+                    "inverse-surface": "#e5e2e1",
+                    "on-tertiary": "#313030",
+                    "inverse-primary": "#c0000b",
+                    "on-primary-container": "#fffbff",
+                    "on-surface-variant": "#e8bcb6",
+                    "primary-fixed": "#ffdad5",
+                    "outline": "#ae8782",
+                    "on-error-container": "#ffdad6",
+                    "surface-variant": "#353535",
+                    "secondary-fixed": "#f6e611",
+                    "on-secondary-fixed-variant": "#4e4800",
+                    "on-secondary-fixed": "#1f1c00",
+                    "on-tertiary-fixed-variant": "#474646",
+                    "on-surface": "#e5e2e1",
+                    "on-tertiary-container": "#f7feff",
+                    "background": "#131313",
+                    "on-secondary": "#353100",
+                    "outline-variant": "#5e3f3b"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "margin-desktop": "32px",
+                    "margin-mobile": "16px",
+                    "xl": "40px",
+                    "lg": "24px",
+                    "gutter": "16px",
+                    "xs": "4px",
+                    "sm": "8px",
+                    "md": "16px",
+                    "base": "4px",
+                    "container-margin": "16px",
+                    "stack-lg": "32px",
+                    "stack-md": "16px",
+                    "stack-sm": "8px"
+            },
+            "fontFamily": {
+                    "body-lg": ["Archivo Narrow"],
+                    "label-sm": ["Archivo Narrow"],
+                    "headline-lg": ["Archivo Narrow"],
+                    "label-md": ["Archivo Narrow"],
+                    "headline-xl": ["Archivo Narrow"],
+                    "body-md": ["Archivo Narrow"],
+                    "headline-lg-mobile": ["Archivo Narrow"],
+                    "display-lg": ["Archivo Narrow"],
+                    "headline-md": ["Archivo Narrow"]
+            },
+            "fontSize": {
+                    "body-lg": ["18px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                    "label-sm": ["12px", {"lineHeight": "1.1", "letterSpacing": "0.1em", "fontWeight": "700"}],
+                    "headline-lg": ["32px", {"lineHeight": "1.2", "fontWeight": "700"}],
+                    "label-md": ["14px", {"lineHeight": "1.2", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                    "headline-xl": ["48px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "body-md": ["16px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                    "headline-lg-mobile": ["24px", {"lineHeight": "1.2", "fontWeight": "700"}],
+                    "headline-md": ["24px", {"lineHeight": "1.3", "fontWeight": "600"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .glass {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .active-glow {
+            box-shadow: 0 0 10px rgba(230, 25, 25, 0.4);
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        ::-webkit-scrollbar {
+            width: 4px;
+            height: 4px;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #e61919;
+        }
+        body {
+            min-height: max(884px, 100dvh);
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body-md antialiased min-h-screen pb-24">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 bg-surface/80 backdrop-blur-xl border-b border-white/10 flex justify-between items-center px-container-margin h-16">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-primary-container flex items-center justify-center">
+<span class="material-symbols-outlined text-on-primary-container text-[20px]" data-icon="account_circle">account_circle</span>
+</div>
+<h1 class="font-headline-lg text-headline-lg-mobile text-on-surface tracking-tighter uppercase">PITCH SENSE</h1>
+</div>
+<div class="flex items-center gap-4">
+<button class="w-10 h-10 flex items-center justify-center hover:bg-white/10 transition-colors rounded-full active:scale-95 duration-150">
+<span class="material-symbols-outlined text-on-surface" data-icon="notifications">notifications</span>
+</button>
+</div>
+</header>
+<main class="pt-20 px-container-margin">
+<!-- Live Match Card -->
+<section class="mb-stack-lg">
+<div class="relative overflow-hidden glass p-stack-md flex flex-col gap-4 border-l-4 border-l-primary-container">
+<div class="flex justify-between items-center">
+<span class="flex items-center gap-2 font-label-sm text-label-sm text-primary-container">
+<span class="w-2 h-2 rounded-full bg-primary-container animate-pulse"></span>
+                        LIVE • 64'
+                    </span>
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-widest">Premier League</span>
+</div>
+<div class="flex justify-between items-center px-4">
+<div class="flex flex-col items-center gap-2">
+<div class="w-16 h-16 bg-surface-container flex items-center justify-center border border-white/10">
+<img class="w-12 h-12 object-contain" data-alt="Liverpool Crest" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDa-zBBiSpmZWD2gryAro7JQSr2G6bR8JfYJOoT_ZNrHVPCHiRHTLmgXZo9Dg95STdMRHhMwYf8bRiqpsZ7aUkoJffYJZ1t38_dvbxUP3LCyR0GlSHrwcMs1GN20zv8CgcOJVhAZIWdY3lGWWkWBC6WiuzvhkxZMOjmK5fSFQtJ8sGc_9k0hU3PYP8YT_JNH26dp3TV4C4TGv4Pn6F3qv_qYsF5fv8z_rkQCXrjlVIblhOsb2ixsyY-eFo6Jc9pPcfMvDZWosqme1a1"/>
+</div>
+<span class="font-headline-md text-on-surface">LIV</span>
+</div>
+<div class="flex flex-col items-center">
+<span class="font-headline-xl text-[48px] text-on-surface">2 - 1</span>
+<div class="px-3 py-1 bg-primary-container/10 border border-primary-container/20 mt-2">
+<span class="font-label-sm text-label-sm text-primary-container">EST. xG 1.84 - 1.12</span>
+</div>
+</div>
+<div class="flex flex-col items-center gap-2">
+<div class="w-16 h-16 bg-surface-container flex items-center justify-center border border-white/10">
+<img class="w-12 h-12 object-contain" data-alt="Arsenal Crest" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCEJYcAC38f97CrDacLUjfqNO4FRJWrO3X3Bm-kbpJ0AnTTpZU2RhrNSbKC1XbSPPxJdqNtXHI531XPJdGtLe7t22M1w6ZpTlYF9VoW6A5Nj-AnhvddIaHgsCRxry-n97h3CgckxHVHDJprUsCaKTdPLY96SJLw8Klt5vHMk56CiPv7RAE7zhlu8UmCPRtK_SKvzKLYHoDG3WcKmYuzcbqaldlC-h_epgaSdb-dnWE_KxMXxN-lrkE7t9wJzlMasYR4huflJBa_ppjD"/>
+</div>
+<span class="font-headline-md text-on-surface">ARS</span>
+</div>
+</div>
+</div>
+</section>
+<!-- AI Insight Highlight -->
+<section class="mb-stack-lg">
+<div class="relative w-full h-48 glass overflow-hidden flex">
+<div class="flex-1 p-stack-md flex flex-col justify-center z-10">
+<div class="flex items-center gap-2 mb-2">
+<span class="material-symbols-outlined text-secondary-fixed" data-icon="psychology">psychology</span>
+<span class="font-label-sm text-label-sm text-secondary-fixed uppercase">AI Player Analysis</span>
+</div>
+<h2 class="font-headline-lg text-headline-lg-mobile text-on-surface mb-1">PLAYER OF THE WEEK</h2>
+<p class="font-body-md text-on-surface-variant mb-4">M. Salah: 94.2 Performance Index</p>
+<button class="bg-primary-container text-on-primary-container font-label-sm text-label-sm py-2 px-4 w-max hover:brightness-110 active:scale-95 transition-all">VIEW BREAKDOWN</button>
+</div>
+<div class="relative w-1/3 overflow-hidden">
+<img class="w-full h-full object-cover grayscale brightness-75 hover:grayscale-0 transition-all duration-700" data-alt="M. Salah Action Shot" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD6FDoL7WcIbMAu0r_xSoxI5pDLkgttEK8Z_T8HUXzDShQOx5s42vBuqaJxEJFzyV-8X9fO0Kk-ZvS4IFMAhAMYz-sOYDqgDZ2-HuGgb-txr_lSfXsoB-FXRH-5TdmP63R2kkVMTf4RWmxhKX9iubEMAY1JTG-hKXzwlsDdvT7rx5SrTUJVLmCiTa1PNE8tzzqWXPi-gRhev5OZsh4tpBvG5DZN54YkYr5O7SxDXP1svGMTW4NhrU7zonPHEkdrrg2uVTPCL-0O5RT1"/>
+<div class="absolute inset-0 bg-gradient-to-r from-background to-transparent"></div>
+</div>
+</div>
+</section>
+<!-- Quick Stats Bento -->
+<section class="mb-stack-lg">
+<div class="grid grid-cols-2 md:grid-cols-3 gap-3">
+<!-- Stat 1 -->
+<div class="glass p-stack-md flex flex-col gap-2 border-t-2 border-t-secondary-fixed">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase">Pass Accuracy</span>
+<div class="flex items-baseline gap-2">
+<span class="font-headline-xl text-headline-lg text-secondary-fixed">88.4</span>
+<span class="font-label-sm text-label-sm text-secondary-fixed">%</span>
+</div>
+<div class="w-full h-1 bg-surface-container mt-2">
+<div class="h-full bg-secondary-fixed w-[88%] active-glow"></div>
+</div>
+</div>
+<!-- Stat 2 -->
+<div class="glass p-stack-md flex flex-col gap-2 border-t-2 border-t-secondary-fixed">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase">Distance</span>
+<div class="flex items-baseline gap-2">
+<span class="font-headline-xl text-headline-lg text-secondary-fixed">10.2</span>
+<span class="font-label-sm text-label-sm text-secondary-fixed">KM</span>
+</div>
+<div class="w-full h-1 bg-surface-container mt-2">
+<div class="h-full bg-secondary-fixed w-[65%]"></div>
+</div>
+</div>
+<!-- Stat 3 -->
+<div class="glass p-stack-md flex flex-col gap-2 col-span-2 md:col-span-1 border-t-2 border-t-secondary-fixed">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase">Top Speed</span>
+<div class="flex items-baseline gap-2">
+<span class="font-headline-xl text-headline-lg text-secondary-fixed">34.8</span>
+<span class="font-label-sm text-label-sm text-secondary-fixed">KM/H</span>
+</div>
+<div class="w-full h-1 bg-surface-container mt-2">
+<div class="h-full bg-secondary-fixed w-[92%]"></div>
+</div>
+</div>
+</div>
+</section>
+<!-- News Horizontal Scroll -->
+<section class="mb-stack-lg overflow-hidden">
+<div class="flex justify-between items-center mb-4">
+<h3 class="font-headline-md text-headline-md-mobile text-on-surface uppercase tracking-tight">Intelligence Feed</h3>
+<span class="material-symbols-outlined text-primary-container" data-icon="trending_up">trending_up</span>
+</div>
+<div class="flex gap-4 overflow-x-auto pb-4 -mx-container-margin px-container-margin snap-x">
+<!-- News 1 -->
+<div class="min-w-[280px] glass snap-start overflow-hidden group">
+<div class="h-32 relative">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="Tactical Analysis" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD_KV8T3yIXGdTAcViJLv3GxatGJ7wq9eXHj8GkCrDYaXANOkpUljB9KgOJcjSc76GrCB6f6-xJrMqFEHmITouYFe-KRUxceEm_0o-yK8eIkjB_l-wnb1O1-3uJAib30B5EOVNIHN3o8kMWc_zo3Vz7F7fjKV9RvC3hiG1ifFLH1vS10A6kbRDnGrkIo-dhEMCfGpy4AkIpAhKmYW3kMHmHmpjlQF89RnAZMj0euFwQnsh0sfrJW2NLgJnLy7jNozadrKjf_cvOfIO6"/>
+<div class="absolute inset-0 bg-gradient-to-t from-background/90 to-transparent"></div>
+</div>
+<div class="p-3">
+<span class="font-label-sm text-[10px] text-primary-container px-2 py-0.5 border border-primary-container/30 mb-2 inline-block">TACTICAL</span>
+<h4 class="font-body-lg text-body-md text-on-surface line-clamp-2">New Hybrid Pressing Systems: Data reveals shifting trends in elite European play.</h4>
+</div>
+</div>
+<!-- News 2 -->
+<div class="min-w-[280px] glass snap-start overflow-hidden group">
+<div class="h-32 relative">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="Scouting Data" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDlyEas1xjfysBn6SHdPLlcVVJ2tDAyx6LrDkVD9am1Gw-Q9N5UdtPui0gXI9MsbkaH83L889L_Og3f7kQYftSflH-GEfpJdF_VqUpNmA2Rryb3s1Jsr3bVUPCVmizIQDfl_vGLkSVxjugFJmv6te0J52FCRHXve8Bw3xEFmWxJr2BDg8E0spKIoiaYf6IG_wnZnectoE1GQDFKe30F93ayB59t5HjW1OPQTpxtDjMI1ItymciUcRE735Jg7OYn08xF3d4wD4xQfS5f"/>
+<div class="absolute inset-0 bg-gradient-to-t from-background/90 to-transparent"></div>
+</div>
+<div class="p-3">
+<span class="font-label-sm text-[10px] text-secondary-fixed px-2 py-0.5 border border-secondary-fixed/30 mb-2 inline-block">SCOUTING</span>
+<h4 class="font-body-lg text-body-md text-on-surface line-clamp-2">The 'Next Modric'? Deep-dive into Balkan youth league statistical anomalies.</h4>
+</div>
+</div>
+<!-- News 3 -->
+<div class="min-w-[280px] glass snap-start overflow-hidden group">
+<div class="h-32 relative">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="Transfer Market" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCsllY8apbAI8mUnhdt546DhRmSbHLt_INti0MXOBlxyOtZfUpy7tI_Of3VPHaGmokLBr-KAeG7WSOZFJcgzadcz4etnyVMue-byuKCP3Pk7ugSaU1jet1YydOx0wI7AjIp2Bosy2y-7QflBy13WB4rU0nWXQ9t7zQKFuOzfqR-xVhe9PzCpoENAsuKA8x88peJj_6ow8mSsb05JfTKVkE6ID87wtEgvTXqs5xhCzuAhgxE3xF96z7cZgNIInGxuT20yODqu2G5kVbw"/>
+<div class="absolute inset-0 bg-gradient-to-t from-background/90 to-transparent"></div>
+</div>
+<div class="p-3">
+<span class="font-label-sm text-[10px] text-tertiary-fixed px-2 py-0.5 border border-tertiary-fixed/30 mb-2 inline-block">TRANSFER</span>
+<h4 class="font-body-lg text-body-md text-on-surface line-clamp-2">Market Volatility: How performance data is dictating summer valuation spikes.</h4>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 w-full z-50 bg-surface/90 backdrop-blur-2xl border-t border-white/10 flex justify-around items-center h-20 pb-safe px-2">
+<!-- Hub (Active) -->
+<a class="flex flex-col items-center justify-center text-primary-container bg-primary-container/10 p-1 active:scale-90 duration-150 rounded" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="font-label-sm text-label-sm">Hub</span>
+</a>
+<!-- Analysis -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary-container active:scale-90 duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="analytics">analytics</span>
+<span class="font-label-sm text-label-sm">Analysis</span>
+</a>
+<!-- Match -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary-container active:scale-90 duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="sports_soccer">sports_soccer</span>
+<span class="font-label-sm text-label-sm">Match</span>
+</a>
+<!-- Coach -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary-container active:scale-90 duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="strategy">strategy</span>
+<span class="font-label-sm text-label-sm">Coach</span>
+</a>
+<!-- News -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary-container active:scale-90 duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="newspaper">newspaper</span>
+<span class="font-label-sm text-label-sm">News</span>
+</a>
+</nav>
+<script>
+        // Simple micro-interaction for cards
+        document.querySelectorAll('.glass').forEach(card => {
+            card.addEventListener('mouseenter', () => {
+                card.style.borderColor = 'rgba(230, 25, 25, 0.4)';
+            });
+            card.addEventListener('mouseleave', () => {
+                card.style.borderColor = 'rgba(255, 255, 255, 0.1)';
+            });
+        });
+
+        // Horizontal scroll news mouse wheel support
+        const scrollContainer = document.querySelector('.overflow-x-auto');
+        scrollContainer.addEventListener('wheel', (evt) => {
+            evt.preventDefault();
+            scrollContainer.scrollLeft += evt.deltaY;
+        });
+    </script>
+</body></html>

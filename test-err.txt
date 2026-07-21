@@ -1,0 +1,19 @@
+=== 295 lines ===
+Au caractère C:\Users\USER\AiCoach\test-split.ps1:295 : 151
++ ... â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•—" -ForegroundColor Cyan
++                                                   ~~~~~~~~~~~~~~~~~~~~~~~
+Le terminateur " est manquant dans la chaîne.
+Au caractère C:\Users\USER\AiCoach\test-split.ps1:292 : 33
++             if ($status.result) {
++                                 ~
+Accolade fermante « } » manquante dans le bloc d'instruction ou définition du type manquante.
+Au caractère C:\Users\USER\AiCoach\test-split.ps1:287 : 37
++         if ($state -eq "completed") {
++                                     ~
+Accolade fermante « } » manquante dans le bloc d'instruction ou définition du type manquante.
+Au caractère C:\Users\USER\AiCoach\test-split.ps1:269 : 9
++     try {
++         ~
+Accolade fermante « } » manquante dans le bloc d'instruction ou définition du type manquante.
+Au caractère C:\Users\USER\AiCoach\test-split.ps1:295 : 174
++ ... â•â•â•â•â•â•â•â•

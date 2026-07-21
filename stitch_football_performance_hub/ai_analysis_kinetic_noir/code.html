@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Pitch Sense | Player Performance Analysis</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Narrow:wght@400;600;700;800&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .neon-border {
+            border: 1px solid #ffb4aa;
+            box-shadow: 0 0 10px rgba(255, 180, 170, 0.2);
+        }
+        .scanline {
+            width: 100%;
+            height: 2px;
+            background: rgba(230, 25, 25, 0.3);
+            position: absolute;
+            top: 0;
+            z-index: 10;
+            animation: scan 3s linear infinite;
+        }
+        @keyframes scan {
+            0% { top: 0; }
+            100% { top: 100%; }
+        }
+        ::-webkit-scrollbar { width: 4px; }
+        ::-webkit-scrollbar-track { background: #131313; }
+        ::-webkit-scrollbar-thumb { background: #353535; }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-container": "#20201f",
+                        "primary": "#ffb4aa",
+                        "on-tertiary-fixed": "#1c1b1b",
+                        "on-error": "#690005",
+                        "surface-bright": "#393939",
+                        "tertiary": "#c9c6c5",
+                        "primary-container": "#e61919",
+                        "on-primary-fixed": "#410001",
+                        "surface-dim": "#131313",
+                        "error": "#ffb4ab",
+                        "tertiary-fixed": "#e5e2e1",
+                        "surface-tint": "#ffb4aa",
+                        "on-secondary-container": "#6a6200",
+                        "primary-fixed-dim": "#ffb4aa",
+                        "secondary": "#fff9e4",
+                        "tertiary-container": "#767474",
+                        "tertiary-fixed-dim": "#c9c6c5",
+                        "surface-container-high": "#2a2a2a",
+                        "on-primary": "#690003",
+                        "surface-container-lowest": "#0e0e0e",
+                        "inverse-on-surface": "#313030",
+                        "on-background": "#e5e2e1",
+                        "secondary-container": "#f0e000",
+                        "on-primary-fixed-variant": "#930006",
+                        "surface": "#131313",
+                        "secondary-fixed-dim": "#d8ca00",
+                        "surface-container-highest": "#353535",
+                        "error-container": "#93000a",
+                        "surface-container-low": "#1c1b1b",
+                        "inverse-surface": "#e5e2e1",
+                        "on-tertiary": "#313030",
+                        "inverse-primary": "#c0000b",
+                        "on-primary-container": "#fffbff",
+                        "on-surface-variant": "#e8bcb6",
+                        "primary-fixed": "#ffdad5",
+                        "outline": "#ae8782",
+                        "on-error-container": "#ffdad6",
+                        "surface-variant": "#353535",
+                        "secondary-fixed": "#f6e611",
+                        "on-secondary-fixed-variant": "#4e4800",
+                        "on-secondary-fixed": "#1f1c00",
+                        "on-tertiary-fixed-variant": "#474646",
+                        "on-surface": "#e5e2e1",
+                        "on-tertiary-container": "#f7feff",
+                        "background": "#131313",
+                        "on-secondary": "#353100",
+                        "outline-variant": "#5e3f3b"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "margin-desktop": "32px",
+                        "margin-mobile": "16px",
+                        "xl": "40px",
+                        "lg": "24px",
+                        "gutter": "16px",
+                        "xs": "4px",
+                        "sm": "8px",
+                        "md": "16px",
+                        "base": "4px",
+                        "stack-lg": "32px",
+                        "container-margin": "16px",
+                        "stack-md": "16px",
+                        "stack-sm": "8px"
+                    },
+                    "fontFamily": {
+                        "body-lg": ["Archivo Narrow"],
+                        "label-sm": ["Archivo Narrow"],
+                        "headline-lg": ["Archivo Narrow"],
+                        "label-md": ["Archivo Narrow"],
+                        "headline-xl": ["Archivo Narrow"],
+                        "body-md": ["Archivo Narrow"],
+                        "headline-lg-mobile": ["Archivo Narrow"],
+                        "display-lg": ["Archivo Narrow"],
+                        "headline-md": ["Archivo Narrow"]
+                    },
+                    "fontSize": {
+                        "body-lg": ["18px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                        "label-sm": ["12px", {"lineHeight": "1.1", "letterSpacing": "0.1em", "fontWeight": "700"}],
+                        "headline-lg": ["32px", {"lineHeight": "1.2", "fontWeight": "700"}],
+                        "label-md": ["14px", {"lineHeight": "1.2", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                        "headline-xl": ["48px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "body-md": ["16px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                        "headline-lg-mobile": ["24px", {"lineHeight": "1.2", "fontWeight": "700"}],
+                        "display-lg": ["48px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "800"}],
+                        "headline-md": ["24px", {"lineHeight": "1.3", "fontWeight": "600"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            min-height: max(884px, 100dvh);
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body-md overflow-x-hidden pb-24">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 bg-surface/80 dark:bg-surface/80 backdrop-blur-xl border-b border-white/20 flex justify-between items-center px-container-margin h-16">
+<div class="flex items-center gap-stack-md">
+<div class="w-8 h-8 rounded-full overflow-hidden border border-primary">
+<img class="w-full h-full object-cover" data-alt="Close-up professional portrait of a modern soccer player" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDWgUTOXBEy5j0LTKJr_Ayt83wnlSleLJJDp0-kXPk14UZ96dVqdn0fT9Q5P4vIye5RhexyedO9H4xQw8SCSY49nmulW_5iiYvmriBZqzrFhC4f8F9LmKILYUaea1l9TaeEaQ0yHRZgUJ1rVgrtWk3O2v2nS2LsGnfYieSmq9SUCm58400RUCBjFgXCAwNbioYO57C4IP4A1UUbbw9LfyHtGafMppk3hyi8R7WMlP25jBtPNlbk0y3i-4E__etzMgUMfo0ujyndZMw6"/>
+</div>
+<h1 class="font-display-lg text-headline-lg-mobile text-primary tracking-tighter uppercase">PITCH SENSE</h1>
+</div>
+<button class="material-symbols-outlined text-on-surface-variant hover:bg-white/10 transition-colors p-2 rounded-full active:scale-95 duration-150">
+            notifications
+        </button>
+</header>
+<main class="mt-20 px-container-margin space-y-stack-lg">
+<!-- 1. Video Player Placeholder with AI Overlays -->
+<section class="relative w-full aspect-video glass-panel overflow-hidden">
+<div class="scanline"></div>
+<div class="absolute inset-0 z-0">
+<img class="w-full h-full object-cover opacity-80" data-alt="High-action frozen frame of a soccer player sprinting with a ball" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDP_XGTyUQ9cndww9Jv4YNjzICcz2M1G5myQ1Vz41NVHKwrr-Xv-TuRCHMBXlnCBkLZ2GffJun90FrBNOy84cD9qA5HY23pEALyGlYn7nVQa262dftZrdwdQJ7m38FGw7My0PcKLvonCHobrRN1uVsfdBgkRpXF0JS_Me1jOWe1EmKY8M8kw_Y15bbWsEFrLfBMzlzWDHazeV3K4LWVHxn8BjvCA5Nc0eOasEEoqmc2ys1P8ocMuYbPXEgqaQkEyoAPTv-nFPJUkKZm"/>
+</div>
+<!-- AI HUD Overlays -->
+<div class="absolute inset-0 p-gutter flex flex-col justify-between pointer-events-none">
+<div class="flex justify-between items-start">
+<div class="bg-primary-container text-on-primary-container px-stack-sm py-1 font-label-sm uppercase tracking-widest flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]" style="font-variation-settings: 'FILL' 1;">videocam</span>
+                        Live Analysis: Active
+                    </div>
+<div class="text-secondary-fixed-dim font-label-sm glass-panel px-stack-sm py-1">
+                        REC 00:42:15
+                    </div>
+</div>
+<div class="flex gap-stack-md items-end">
+<div class="glass-panel p-stack-sm border-l-2 border-primary">
+<div class="text-on-surface-variant text-[10px] uppercase font-label-sm">Peak Velocity</div>
+<div class="text-primary font-headline-md">34.2 <span class="text-xs">km/h</span></div>
+</div>
+<div class="glass-panel p-stack-sm border-l-2 border-secondary-fixed-dim">
+<div class="text-on-surface-variant text-[10px] uppercase font-label-sm">Body Tilt</div>
+<div class="text-secondary-fixed-dim font-headline-md">14.5<span class="text-xs">°</span></div>
+</div>
+</div>
+</div>
+<!-- Controls -->
+<div class="absolute bottom-4 left-1/2 -translate-x-1/2 flex items-center gap-stack-lg glass-panel px-stack-lg py-stack-sm rounded-full pointer-events-auto">
+<button class="material-symbols-outlined text-on-surface hover:text-primary transition-colors">replay_10</button>
+<button class="material-symbols-outlined text-primary text-4xl leading-none" style="font-variation-settings: 'FILL' 1;">play_circle</button>
+<button class="material-symbols-outlined text-on-surface hover:text-primary transition-colors">forward_10</button>
+</div>
+</section>
+<!-- 2. Performance Metrics Grid -->
+<section class="grid grid-cols-2 md:grid-cols-4 gap-gutter">
+<!-- Dribbling Accuracy -->
+<div class="glass-panel p-stack-md flex flex-col justify-between min-h-[120px]">
+<div>
+<span class="material-symbols-outlined text-primary mb-stack-sm">sports_soccer</span>
+<h3 class="text-on-surface-variant font-label-sm uppercase tracking-wider">Dribbling Accuracy</h3>
+</div>
+<div class="flex items-baseline gap-2">
+<span class="font-headline-md text-white">88%</span>
+<span class="text-primary text-xs font-label-sm">+4.2%</span>
+</div>
+</div>
+<!-- Shot Power -->
+<div class="glass-panel p-stack-md flex flex-col justify-between min-h-[120px]">
+<div>
+<span class="material-symbols-outlined text-secondary-fixed-dim mb-stack-sm">bolt</span>
+<h3 class="text-on-surface-variant font-label-sm uppercase tracking-wider">Shot Power</h3>
+</div>
+<div class="flex items-baseline gap-2">
+<span class="font-headline-md text-white">102</span>
+<span class="text-on-surface-variant text-xs font-label-sm">km/h</span>
+</div>
+</div>
+<!-- Stamina Level -->
+<div class="glass-panel p-stack-md flex flex-col justify-between min-h-[120px]">
+<div>
+<span class="material-symbols-outlined text-on-surface-variant mb-stack-sm">ecg</span>
+<h3 class="text-on-surface-variant font-label-sm uppercase tracking-wider">Stamina Level</h3>
+</div>
+<div class="w-full h-1 bg-surface-container-highest mt-2">
+<div class="h-full bg-secondary-container w-[72%]"></div>
+</div>
+<div class="text-white font-label-sm mt-1">72% <span class="text-on-surface-variant">Optimum</span></div>
+</div>
+<!-- Tactical Awareness -->
+<div class="glass-panel p-stack-md flex flex-col justify-between min-h-[120px]">
+<div>
+<span class="material-symbols-outlined text-tertiary-fixed-dim mb-stack-sm">psychology</span>
+<h3 class="text-on-surface-variant font-label-sm uppercase tracking-wider">Tactical Awareness</h3>
+</div>
+<div class="flex items-baseline gap-2">
+<span class="font-headline-md text-white">A+</span>
+<span class="text-tertiary-fixed-dim text-xs font-label-sm">ELITE</span>
+</div>
+</div>
+</section>
+<!-- 3 & 4. Heatmap View and AI Summary Bento -->
+<section class="grid grid-cols-1 md:grid-cols-3 gap-gutter">
+<!-- Heatmap View (1/3 width) -->
+<div class="md:col-span-1 glass-panel p-stack-md space-y-stack-md relative overflow-hidden">
+<div class="flex justify-between items-center relative z-10">
+<h3 class="text-on-surface-variant font-label-sm uppercase">Movement Heatmap</h3>
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">map</span>
+</div>
+<div class="relative w-full aspect-[2/3] border border-white/10 rounded-sm overflow-hidden bg-surface-container-lowest">
+<!-- Simple Pitch Lines -->
+<div class="absolute inset-0 opacity-20 border-2 border-white pointer-events-none">
+<div class="absolute top-1/2 left-0 right-0 h-px bg-white"></div>
+<div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-12 h-12 border border-white rounded-full"></div>
+<div class="absolute top-0 left-1/2 -translate-x-1/2 w-1/2 h-12 border-b border-x border-white"></div>
+<div class="absolute bottom-0 left-1/2 -translate-x-1/2 w-1/2 h-12 border-t border-x border-white"></div>
+</div>
+<!-- Heatmap Blotches -->
+<div class="absolute inset-0 flex items-center justify-center">
+<div class="w-24 h-32 bg-primary/30 blur-2xl rounded-full absolute top-1/4 right-1/4"></div>
+<div class="w-16 h-16 bg-secondary-container/40 blur-xl rounded-full absolute bottom-1/3 left-1/3"></div>
+<div class="w-32 h-40 bg-primary/20 blur-3xl rounded-full absolute top-1/2 left-1/2 -translate-x-1/2"></div>
+</div>
+<!-- Player Markers -->
+<div class="absolute top-1/4 right-1/4 w-2 h-2 bg-primary rounded-full shadow-[0_0_8px_#ffb4aa]"></div>
+</div>
+<div class="flex justify-between text-[10px] font-label-sm text-on-surface-variant uppercase relative z-10">
+<span>Attack Zone: 64%</span>
+<span>Defense Zone: 36%</span>
+</div>
+</div>
+<!-- AI Summary (2/3 width) -->
+<div class="md:col-span-2 glass-panel p-stack-lg flex flex-col justify-between border-l-4 border-primary-container">
+<div class="space-y-stack-md">
+<div class="flex items-center gap-2">
+<div class="w-8 h-8 rounded-full bg-primary-container/10 flex items-center justify-center">
+<span class="material-symbols-outlined text-primary">smart_toy</span>
+</div>
+<h3 class="font-headline-md text-white">Coach's AI Recommendation</h3>
+</div>
+<div class="space-y-stack-md text-body-md text-on-surface-variant">
+<p class="leading-relaxed">
+                            Based on technical tracking data from the last 3 matches, your <span class="text-white font-semibold">lateral quickness</span> during transition phases is currently below your season average.
+                        </p>
+<div class="bg-white/5 p-stack-md border-l border-white/20 italic">
+                            "Focus on explosive side-step drills and plyometric lateral jumps to improve your defensive recovery time by an estimated 12%."
+                        </div>
+</div>
+</div>
+<div class="mt-stack-lg flex flex-wrap gap-2">
+<button class="bg-secondary-container text-on-secondary-container px-stack-md py-stack-sm font-label-sm uppercase font-bold active:scale-95 transition-transform">
+                        Launch Drill Plan
+                    </button>
+<button class="border border-white/20 text-white px-stack-md py-stack-sm font-label-sm uppercase hover:bg-white/5 active:scale-95 transition-transform">
+                        Detailed Logs
+                    </button>
+</div>
+</div>
+</section>
+<!-- Secondary Analysis Section -->
+<section class="glass-panel p-stack-md">
+<h3 class="text-on-surface-variant font-label-sm uppercase mb-stack-md">Recent Performance Trend</h3>
+<div class="h-32 flex items-end gap-1">
+<div class="flex-1 bg-surface-container-highest hover:bg-primary/30 transition-colors h-[60%]"></div>
+<div class="flex-1 bg-surface-container-highest hover:bg-primary/30 transition-colors h-[45%]"></div>
+<div class="flex-1 bg-surface-container-highest hover:bg-primary/30 transition-colors h-[80%]"></div>
+<div class="flex-1 bg-primary-container/60 h-[95%]"></div>
+<div class="flex-1 bg-surface-container-highest hover:bg-primary/30 transition-colors h-[70%]"></div>
+<div class="flex-1 bg-surface-container-highest hover:bg-primary/30 transition-colors h-[55%]"></div>
+<div class="flex-1 bg-surface-container-highest hover:bg-primary/30 transition-colors h-[90%]"></div>
+<div class="flex-1 bg-surface-container-highest hover:bg-primary/30 transition-colors h-[40%]"></div>
+<div class="flex-1 bg-surface-container-highest hover:bg-primary/30 transition-colors h-[65%]"></div>
+<div class="flex-1 bg-primary h-[100%] shadow-[0_-4px_12px_rgba(255,180,170,0.3)]"></div>
+</div>
+<div class="flex justify-between mt-2 font-label-sm text-[10px] text-on-surface-variant uppercase">
+<span>Last 10 Games</span>
+<span class="text-primary">Peak Performance</span>
+</div>
+</section>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 w-full z-50 bg-surface/90 dark:bg-surface/90 backdrop-blur-2xl border-t border-white/20 flex justify-around items-center h-20 pb-safe px-2">
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary active:scale-90 duration-150" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="font-label-sm text-label-sm">Hub</span>
+</a>
+<a class="flex flex-col items-center justify-center text-primary bg-primary/10 p-1 active:scale-90 duration-150" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">analytics</span>
+<span class="font-label-sm text-label-sm">Analysis</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary active:scale-90 duration-150" href="#">
+<span class="material-symbols-outlined">sports_soccer</span>
+<span class="font-label-sm text-label-sm">Match</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary active:scale-90 duration-150" href="#">
+<span class="material-symbols-outlined">strategy</span>
+<span class="font-label-sm text-label-sm">Coach</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary active:scale-90 duration-150" href="#">
+<span class="material-symbols-outlined">newspaper</span>
+<span class="font-label-sm text-label-sm">News</span>
+</a>
+</nav>
+<script>
+        // Simple interactive effect for metrics cards
+        document.querySelectorAll('.glass-panel').forEach(card => {
+            card.addEventListener('mouseenter', () => {
+                card.classList.add('neon-border');
+            });
+            card.addEventListener('mouseleave', () => {
+                card.classList.remove('neon-border');
+            });
+        });
+
+        // Toggle Video Playback (Simulated)
+        const playBtn = document.querySelector('.material-symbols-outlined.text-4xl');
+        let playing = false;
+        playBtn.addEventListener('click', () => {
+            playing = !playing;
+            playBtn.innerHTML = playing ? 'pause_circle' : 'play_circle';
+            playBtn.style.fontVariationSettings = playing ? "'FILL' 1" : "'FILL' 0";
+        });
+    </script>
+</body></html>

@@ -1,0 +1,2 @@
+@echo off
+curl -s -H "Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbCI6InRlc3QyQGV4YW1wbGUuY29tIiwic3ViOiJjNDE4ZjY2MS0xMWNmLTRwMzUtODllMC0xNDBkMmJiMTQ3MmIiLCJpYXQiOjE3ODQzNTcwNDYsImV4cCI6MTc4NDk2MTg0Nn0.Dv9loTULrJVzxP_pWXVfoiATjDndU7I6f9chGhgmTDk" http://localhost:3000/coach/insights

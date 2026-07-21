@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Pitch Sense | Live Match Center</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Narrow:wght@400;600;700;800&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface-container": "#20201f",
+                    "primary": "#ffb4aa",
+                    "on-tertiary-fixed": "#1c1b1b",
+                    "on-error": "#690005",
+                    "surface-bright": "#393939",
+                    "tertiary": "#c9c6c5",
+                    "primary-container": "#e61919",
+                    "on-primary-fixed": "#410001",
+                    "surface-dim": "#131313",
+                    "error": "#ffb4ab",
+                    "tertiary-fixed": "#e5e2e1",
+                    "surface-tint": "#ffb4aa",
+                    "on-secondary-container": "#6a6200",
+                    "primary-fixed-dim": "#ffb4aa",
+                    "secondary": "#fff9e4",
+                    "tertiary-container": "#767474",
+                    "tertiary-fixed-dim": "#c9c6c5",
+                    "surface-container-high": "#2a2a2a",
+                    "on-primary": "#690003",
+                    "surface-container-lowest": "#0e0e0e",
+                    "inverse-on-surface": "#313030",
+                    "on-background": "#e5e2e1",
+                    "secondary-container": "#f0e000",
+                    "on-primary-fixed-variant": "#930006",
+                    "surface": "#131313",
+                    "secondary-fixed-dim": "#d8ca00",
+                    "surface-container-highest": "#353535",
+                    "error-container": "#93000a",
+                    "surface-container-low": "#1c1b1b",
+                    "inverse-surface": "#e5e2e1",
+                    "on-tertiary": "#313030",
+                    "inverse-primary": "#c0000b",
+                    "on-primary-container": "#fffbff",
+                    "on-surface-variant": "#e8bcb6",
+                    "primary-fixed": "#ffdad5",
+                    "outline": "#ae8782",
+                    "on-error-container": "#ffdad6",
+                    "surface-variant": "#353535",
+                    "secondary-fixed": "#f6e611",
+                    "on-secondary-fixed-variant": "#4e4800",
+                    "on-secondary-fixed": "#1f1c00",
+                    "on-tertiary-fixed-variant": "#474646",
+                    "on-surface": "#e5e2e1",
+                    "on-tertiary-container": "#f7feff",
+                    "background": "#131313",
+                    "on-secondary": "#353100",
+                    "outline-variant": "#5e3f3b"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "margin-desktop": "32px",
+                    "margin-mobile": "16px",
+                    "xl": "40px",
+                    "lg": "24px",
+                    "gutter": "16px",
+                    "xs": "4px",
+                    "sm": "8px",
+                    "md": "16px",
+                    "base": "4px",
+                    "stack-lg": "32px",
+                    "stack-md": "16px",
+                    "stack-sm": "8px",
+                    "unit": "4px",
+                    "container-margin": "16px"
+            },
+            "fontFamily": {
+                    "body-lg": ["Archivo Narrow"],
+                    "label-sm": ["Archivo Narrow"],
+                    "headline-lg": ["Archivo Narrow"],
+                    "label-md": ["Archivo Narrow"],
+                    "headline-xl": ["Archivo Narrow"],
+                    "body-md": ["Archivo Narrow"],
+                    "headline-lg-mobile": ["Archivo Narrow"],
+                    "display-lg": ["Archivo Narrow"],
+                    "headline-md": ["Archivo Narrow"]
+            },
+            "fontSize": {
+                    "body-lg": ["18px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                    "label-sm": ["12px", {"lineHeight": "1.1", "letterSpacing": "0.1em", "fontWeight": "700"}],
+                    "headline-lg": ["32px", {"lineHeight": "1.2", "fontWeight": "700"}],
+                    "label-md": ["14px", {"lineHeight": "1.2", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                    "headline-xl": ["48px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "body-md": ["16px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                    "headline-lg-mobile": ["24px", {"lineHeight": "1.2", "fontWeight": "700"}],
+                    "display-lg": ["48px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "800"}],
+                    "headline-md": ["24px", {"lineHeight": "1.3", "fontWeight": "600"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body { background-color: #131313; color: #e5e2e1; }
+        .glass-card { background: rgba(255, 255, 255, 0.05); backdrop-filter: blur(20px); border: 1px solid rgba(255, 255, 255, 0.1); }
+        .neon-border { border: 1px solid #e61919; }
+        .neon-glow { box-shadow: 0 0 10px rgba(230, 25, 25, 0.3); }
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; vertical-align: middle; }
+        .live-pulse { animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite; }
+        @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: .5; } }
+        ::-webkit-scrollbar { width: 4px; height: 4px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: #353535; }
+    </style>
+</head>
+<body class="font-body-md text-body-md overflow-x-hidden">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 bg-surface/80 backdrop-blur-xl border-b border-white/10 flex justify-between items-center px-container-margin h-16">
+<div class="flex items-center gap-stack-md">
+<div class="w-8 h-8 rounded-full bg-primary-container flex items-center justify-center overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="A futuristic professional sports profile portrait of a data analyst wearing technical gear, set against a backdrop of glowing red tactical data visualizations and deep charcoal tones." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAxmBRslNKac1UjGDaUT01rUmRuwcK55QFkdPUtETL0iCo4PFkVbVtdWDZe_zgsbiaxz4MYIxvKF7vulzRPTz9dZBQihvOcJ9qb9V3mzcVTnwf-OqREHducJQpmkqZutAZw5KFUN4Mu1WaBkFtl45GOvAtIyNGvdaiCwObgADlhsHH-MDjHFeR2lkw-ai4gbxsbUCEJ9Kiy2DlK3tmEFBsSMOv4PAhc95p1FkbKaWCWkrpa4qT9GMvjtJwV3wRKqt8YnUocwSCyoJaA"/>
+</div>
+<span class="font-display-lg text-headline-lg-mobile text-primary tracking-tighter uppercase">PITCH SENSE</span>
+</div>
+<button class="text-primary p-2 hover:bg-white/10 transition-colors active:scale-95 duration-150">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+</header>
+<!-- Main Content Canvas -->
+<main class="pt-20 pb-24 px-container-margin min-h-screen space-y-stack-lg max-w-screen-xl mx-auto">
+<!-- Scoreboard Section -->
+<section class="glass-card p-stack-md relative overflow-hidden">
+<div class="absolute top-0 right-0 p-unit">
+<div class="flex items-center gap-1 bg-error-container/20 text-error px-2 py-0.5 rounded-sm">
+<span class="w-1.5 h-1.5 rounded-full bg-error live-pulse"></span>
+<span class="font-label-sm text-label-sm">LIVE</span>
+</div>
+</div>
+<div class="flex items-center justify-between text-center mt-stack-md">
+<div class="flex-1 flex flex-col items-center">
+<img class="w-16 h-16 mb-2" data-alt="London FC crest" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDBHEAJK-vOgWhERYd-YMiCQj2pTSMTo3Q7zszSQ06JT41ShXDR1oEqnRzKlSPoJjlIw7_d0nCJloVD4mT-t7lA9yLfuI_fFjc1cFOT_8m9IXOaP23yxPEzrmlRBsXTHePcCTFf7blltQ7wREYHKB59jf9rHcY6vLHZWB1Oj7TmwVLSnkTI5OsUjqHSAwFbElf5RV9-LNIdgRSGG4xot9R_F3VTAworHSYs2DtxiJwEDsSLHgKYlcbHBVJvc21UUzRIDa5hRPUymn_T"/>
+<h3 class="font-headline-md text-headline-md text-on-surface uppercase">London FC</h3>
+</div>
+<div class="flex flex-col items-center px-stack-lg">
+<div class="font-display-lg text-headline-lg-mobile text-primary tracking-widest tabular-nums">2 - 1</div>
+<div class="font-label-sm text-label-sm text-on-surface-variant bg-surface-container-high px-3 py-1 mt-stack-sm">72'</div>
+</div>
+<div class="flex-1 flex flex-col items-center">
+<img class="w-16 h-16 mb-2" data-alt="Madrid AC crest" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD_4NDFnHfKuwW5bPdNhcREqsEm7uFLHCtQ4aGlIggrn-OzezaAECkh3ClQEuHV0bCe3pDUpYrGclws_USAt76AQBXUDJNjQmq43rgsE5xAF93Sgjq7lzVPjOXeHZgmSQxor2rM1n09kkfiNV2qw9BLtQTyHk7HJ8NgYWvzWWCfePODhnS1Qt9F9oCf23eVVABhJhxIvfyPF60LKIf_3AFxeaBfOyEQzkwKYHPHWHBlo48dE498IuBZ8TLCw4tVZj2JRTDnS6rS0472"/>
+<h3 class="font-headline-md text-headline-md text-on-surface uppercase">Madrid AC</h3>
+</div>
+</div>
+</section>
+<!-- Dynamic Tabs -->
+<div class="flex border-b border-white/10">
+<button class="flex-1 py-stack-md font-label-sm text-label-sm text-primary border-b-2 border-primary-container transition-all" id="tab-timeline" onclick="switchTab('timeline')">TIMELINE</button>
+<button class="flex-1 py-stack-md font-label-sm text-label-sm text-on-surface-variant border-b-2 border-transparent transition-all" id="tab-stats" onclick="switchTab('stats')">STATS</button>
+<button class="flex-1 py-stack-md font-label-sm text-label-sm text-on-surface-variant border-b-2 border-transparent transition-all" id="tab-lineups" onclick="switchTab('lineups')">LINEUPS</button>
+</div>
+<!-- Content Panels -->
+<div id="content-container">
+<!-- Timeline Panel -->
+<div class="space-y-stack-md" id="panel-timeline">
+<div class="relative pl-8 space-y-stack-lg">
+<!-- Vertical Line -->
+<div class="absolute left-3.5 top-2 bottom-0 w-px bg-white/10"></div>
+<!-- Substitution -->
+<div class="relative">
+<div class="absolute -left-8 w-7 h-7 rounded-full bg-surface-container flex items-center justify-center border border-white/10 z-10">
+<span class="material-symbols-outlined text-[16px] text-secondary-fixed">sync</span>
+</div>
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-secondary-fixed">68' • SUBSTITUTION</span>
+<div class="glass-card p-stack-sm mt-unit flex items-center justify-between">
+<div>
+<p class="text-on-surface font-semibold">J. Smith</p>
+<p class="text-primary-fixed-dim text-sm">OUT</p>
+</div>
+<span class="material-symbols-outlined text-secondary-fixed">arrow_forward</span>
+<div class="text-right">
+<p class="text-on-surface font-semibold">M. Rossi</p>
+<p class="text-secondary-fixed text-sm">IN</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Yellow Card -->
+<div class="relative">
+<div class="absolute -left-8 w-7 h-7 rounded-full bg-surface-container flex items-center justify-center border border-white/10 z-10">
+<span class="material-symbols-outlined text-[16px] text-secondary-fixed" style="font-variation-settings: 'FILL' 1;">rectangle</span>
+</div>
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-secondary-fixed">55' • YELLOW CARD</span>
+<div class="glass-card p-stack-sm mt-unit">
+<p class="text-on-surface">K. Benzema</p>
+<p class="text-on-surface-variant text-sm">Tactical Foul</p>
+</div>
+</div>
+</div>
+<!-- Goal -->
+<div class="relative">
+<div class="absolute -left-8 w-7 h-7 rounded-full bg-primary-container flex items-center justify-center border border-black z-10 shadow-lg shadow-primary-container/20">
+<span class="material-symbols-outlined text-[16px] text-on-primary-container" style="font-variation-settings: 'FILL' 1;">sports_soccer</span>
+</div>
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-primary">42' • GOAL!</span>
+<div class="glass-card p-stack-sm mt-unit border-l-4 border-l-primary-container">
+<div class="flex justify-between items-center">
+<p class="text-on-surface font-bold">L. Martinez</p>
+<p class="text-on-surface-variant text-sm italic">Assist: Rodri</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Stats Panel -->
+<div class="hidden space-y-stack-lg" id="panel-stats">
+<div class="glass-card p-stack-md space-y-stack-md">
+<!-- Possession -->
+<div class="space-y-unit">
+<div class="flex justify-between font-label-sm text-label-sm uppercase">
+<span>LONDON FC</span>
+<span>POSSESSION</span>
+<span>MADRID AC</span>
+</div>
+<div class="flex justify-between font-headline-md text-headline-md mb-1">
+<span class="text-primary">58%</span>
+<span class="text-on-surface">42%</span>
+</div>
+<div class="flex h-2 w-full bg-surface-container-highest">
+<div class="h-full bg-primary-container" style="width: 58%"></div>
+<div class="h-full bg-secondary-container" style="width: 42%"></div>
+</div>
+</div>
+<!-- Shots on Target -->
+<div class="space-y-unit">
+<div class="flex justify-between font-label-sm text-label-sm">
+<span>6</span>
+<span class="uppercase">SHOTS ON TARGET</span>
+<span>4</span>
+</div>
+<div class="flex h-2 w-full bg-surface-container-highest">
+<div class="h-full bg-primary-container" style="width: 60%"></div>
+<div class="h-full bg-secondary-container ml-auto" style="width: 40%"></div>
+</div>
+</div>
+<!-- Corners -->
+<div class="space-y-unit">
+<div class="flex justify-between font-label-sm text-label-sm">
+<span>8</span>
+<span class="uppercase">CORNERS</span>
+<span>3</span>
+</div>
+<div class="flex h-2 w-full bg-surface-container-highest">
+<div class="h-full bg-primary-container" style="width: 72%"></div>
+<div class="h-full bg-secondary-container ml-auto" style="width: 28%"></div>
+</div>
+</div>
+</div>
+<!-- Advanced Metric Visualization -->
+<div class="glass-card p-stack-md h-64 flex flex-col items-center justify-center relative">
+<p class="font-label-sm text-label-sm text-primary mb-stack-sm uppercase">EXPECTED GOALS (xG)</p>
+<div class="flex items-end gap-stack-lg relative z-10">
+<div class="flex flex-col items-center">
+<div class="w-16 bg-primary-container" style="height: 120px"></div>
+<span class="mt-2 font-headline-md">2.14</span>
+</div>
+<div class="flex flex-col items-center">
+<div class="w-16 bg-secondary-container" style="height: 80px"></div>
+<span class="mt-2 font-headline-md">1.28</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Lineups Panel -->
+<div class="hidden grid grid-cols-2 gap-stack-md" id="panel-lineups">
+<!-- Home Team -->
+<div class="space-y-stack-sm">
+<p class="font-label-sm text-label-sm text-primary uppercase border-b border-white/10 pb-2">LONDON FC (4-3-3)</p>
+<ul class="space-y-unit">
+<li class="flex items-center gap-2 p-2 glass-card">
+<span class="w-6 font-label-sm text-label-sm text-on-surface-variant">GK</span>
+<span class="font-body-md">Ederson</span>
+</li>
+<li class="flex items-center gap-2 p-2 glass-card">
+<span class="w-6 font-label-sm text-label-sm text-on-surface-variant">CB</span>
+<span class="font-body-md">Dias</span>
+</li>
+<li class="flex items-center gap-2 p-2 glass-card border-l-2 border-primary-container">
+<span class="w-6 font-label-sm text-label-sm text-primary">CM</span>
+<span class="font-body-md font-bold">Rodri</span>
+</li>
+<li class="flex items-center gap-2 p-2 glass-card">
+<span class="w-6 font-label-sm text-label-sm text-on-surface-variant">ST</span>
+<span class="font-body-md">Haaland</span>
+</li>
+</ul>
+</div>
+<!-- Away Team -->
+<div class="space-y-stack-sm">
+<p class="font-label-sm text-label-sm text-secondary-fixed uppercase border-b border-white/10 pb-2">MADRID AC (4-4-2)</p>
+<ul class="space-y-unit">
+<li class="flex items-center gap-2 p-2 glass-card">
+<span class="w-6 font-label-sm text-label-sm text-on-surface-variant">GK</span>
+<span class="font-body-md">Courtois</span>
+</li>
+<li class="flex items-center gap-2 p-2 glass-card border-l-2 border-secondary-container">
+<span class="w-6 font-label-sm text-label-sm text-secondary-fixed">ST</span>
+<span class="font-body-md font-bold">Vinícius</span>
+</li>
+<li class="flex items-center gap-2 p-2 glass-card">
+<span class="w-6 font-label-sm text-label-sm text-on-surface-variant">CM</span>
+<span class="font-body-md">Bellingham</span>
+</li>
+<li class="flex items-center gap-2 p-2 glass-card">
+<span class="w-6 font-label-sm text-label-sm text-on-surface-variant">LB</span>
+<span class="font-body-md">Mendy</span>
+</li>
+</ul>
+</div>
+</div>
+</div>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 w-full z-50 bg-surface/90 backdrop-blur-2xl border-t border-white/20 flex justify-around items-center h-20 pb-safe px-2">
+<div class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary active:scale-90 duration-150 cursor-pointer">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="font-label-sm text-label-sm">Hub</span>
+</div>
+<div class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary active:scale-90 duration-150 cursor-pointer">
+<span class="material-symbols-outlined">analytics</span>
+<span class="font-label-sm text-label-sm">Analysis</span>
+</div>
+<div class="flex flex-col items-center justify-center text-primary bg-primary-container/10 p-1 active:scale-90 duration-150 cursor-pointer rounded">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">sports_soccer</span>
+<span class="font-label-sm text-label-sm">Match</span>
+</div>
+<div class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary active:scale-90 duration-150 cursor-pointer">
+<span class="material-symbols-outlined">strategy</span>
+<span class="font-label-sm text-label-sm">Coach</span>
+</div>
+<div class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary active:scale-90 duration-150 cursor-pointer">
+<span class="material-symbols-outlined">newspaper</span>
+<span class="font-label-sm text-label-sm">News</span>
+</div>
+</nav>
+<script>
+        function switchTab(tabId) {
+            const panels = ['timeline', 'stats', 'lineups'];
+            panels.forEach(p => {
+                document.getElementById('panel-' + p).classList.add('hidden');
+                document.getElementById('tab-' + p).classList.remove('text-primary', 'border-primary-container');
+                document.getElementById('tab-' + p).classList.add('text-on-surface-variant', 'border-transparent');
+            });
+
+            document.getElementById('panel-' + tabId).classList.remove('hidden');
+            document.getElementById('tab-' + tabId).classList.remove('text-on-surface-variant', 'border-transparent');
+            document.getElementById('tab-' + tabId).classList.add('text-primary', 'border-primary-container');
+        }
+
+        document.querySelectorAll('.glass-card').forEach(card => {
+            card.addEventListener('mouseenter', () => {
+                card.style.background = 'rgba(255, 255, 255, 0.08)';
+                card.style.transform = 'translateY(-2px)';
+                card.style.transition = 'all 0.3s ease';
+            });
+            card.addEventListener('mouseleave', () => {
+                card.style.background = 'rgba(255, 255, 255, 0.05)';
+                card.style.transform = 'translateY(0px)';
+            });
+        });
+    </script>
+</body></html>

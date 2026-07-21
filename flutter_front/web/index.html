@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <base href="$FLUTTER_BASE_HREF">
+  <meta charset="UTF-8">
+  <meta content="IE=Edge" http-equiv="X-UA-Compatible">
+  <meta name="description" content="High-Performance Football Analytics">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black">
+  <meta name="apple-mobile-web-app-title" content="Pitch Sense">
+  <title>Pitch Sense - Football Analytics</title>
+  <link rel="manifest" href="manifest.json">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: #131313;
+      color: #e5e2e1;
+      font-family: 'Archivo Narrow', sans-serif;
+    }
+    .loading {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      flex-direction: column;
+    }
+    .loading-spinner {
+      width: 50px;
+      height: 50px;
+      border: 3px solid rgba(230, 25, 25, 0.3);
+      border-top-color: #e61919;
+      border-radius: 50%;
+      animation: spin 1s linear infinite;
+    }
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+    .loading-text {
+      margin-top: 20px;
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      color: #e61919;
+    }
+  </style>
+  <script src="flutter_bootstrap.js" async></script>
+  <script>
+    // Hide loading screen once Flutter is ready
+    window.addEventListener('load', function() {
+      // Give Flutter time to initialize
+      setTimeout(function() {
+        var loadingEl = document.getElementById('loading');
+        if (loadingEl) {
+          loadingEl.style.display = 'none';
+        }
+      }, 2000);
+    });
+  </script>
+</head>
+<body>
+  <div class="loading" id="loading">
+    <div class="loading-spinner"></div>
+    <div class="loading-text">PITCH SENSE</div>
+  </div>
+</body>
+</html>
